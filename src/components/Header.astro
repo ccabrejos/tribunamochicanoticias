@@ -10,91 +10,110 @@ const fechaHoy = formatFechaHoyEs();
 const isHome = activePath === '/';
 
 const navLink = (activo: boolean) =>
-  `inline-flex items-center h-11 px-4 lg:px-5 transition-colors ${
-    activo ? 'text-burgundy' : 'text-ink hover:text-burgundy'
+  `inline-flex items-center h-12 px-4 lg:px-5 transition-colors ${
+    activo ? 'bg-burgundy-dark text-white' : 'text-white hover:bg-burgundy-dark'
   }`;
 ---
 <header class="bg-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Franja superior -->
-    <div class="flex items-center justify-between gap-3 py-2.5 border-b border-line text-xs sm:text-[13px] text-subtle">
+  <!-- Franja superior negra -->
+  <div class="bg-ink text-white text-xs sm:text-[13px]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3">
       <p class="truncate">
-        <span class="font-semibold text-ink">{fechaHoy}</span>
-        <span class="hidden sm:inline"> · Chiclayo, Lambayeque</span>
+        <span class="font-bold">{fechaHoy}</span>
+        <span class="hidden sm:inline text-[#C9C3B8]"> · Chiclayo, Lambayeque</span>
       </p>
-      <div class="flex items-center gap-4 sm:gap-5 shrink-0">
-        <a href="/ediciones" class="hidden md:inline hover:text-ink transition-colors">Ediciones impresas</a>
-        <a href="/nosotros" class="hidden sm:inline hover:text-ink transition-colors">Nosotros</a>
-        <a href="/enviar-noticia" class="font-semibold text-burgundy hover:text-burgundy-dark transition-colors">
-          Envíanos tu noticia
-        </a>
+      <div class="flex items-center gap-4 sm:gap-5 shrink-0 text-[#E6E1D8]">
+        <a href="/ediciones" class="hidden md:inline hover:text-white hover:underline">Ediciones digitales</a>
+        <a href="/nosotros" class="hidden sm:inline hover:text-white hover:underline">Nosotros</a>
+        <a href="/enviar-noticia" class="font-bold text-white hover:underline">Envíanos tu noticia</a>
       </div>
-    </div>
-
-    <!-- Cabecera -->
-    <div class="text-center pt-5 pb-3 sm:pt-7 sm:pb-4">
-      <a href="/" class="inline-block text-ink hover:text-ink" aria-label="Tribuna Mochica, ir a la portada">
-        {isHome ? (
-          <h1 class="font-gotica font-normal text-[44px] sm:text-7xl lg:text-[92px] leading-none">
-            Tribuna Mochica
-          </h1>
-        ) : (
-          <p class="font-gotica text-[44px] sm:text-7xl lg:text-[92px] leading-none">
-            Tribuna Mochica
-          </p>
-        )}
-      </a>
-      <p class="mt-2.5 sm:mt-3 text-xs sm:text-[13px] text-subtle">
-        La voz del Valle La Leche<span class="hidden sm:inline"> · Director: Juan César Cabrejos Becerra</span>
-      </p>
     </div>
   </div>
 
-  <!-- NAVEGACIÓN CELULAR -->
-  <div class="md:hidden sticky top-0 z-30 bg-white">
-    <div class="px-4">
-      <div class="flex items-center justify-between border-t-[3px] border-b border-ink">
-        <nav aria-label="Secciones principales" class="flex items-center overflow-x-auto no-scrollbar text-sm font-semibold whitespace-nowrap">
-          <a href="/" class={`py-3 pr-3 ${activePath === '/' ? 'text-burgundy' : 'text-ink'}`}>Portada</a>
-          {CATEGORIAS.map((cat) => {
-            const slug = getCategoriaSlug(cat);
-            return (
-              <a href={`/seccion/${slug}`} class={`py-3 px-2.5 ${activePath === `/seccion/${slug}` ? 'text-burgundy' : 'text-ink'}`}>
-                {cat}
-              </a>
-            );
-          })}
-        </nav>
-        <button
-          id="mobile-menu-btn"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-menu-panel"
-          aria-label="Abrir menú"
-          class="w-11 h-11 -mr-2 shrink-0 inline-flex items-center justify-center text-ink"
-        >
-          <svg id="icon-menu-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-          <svg id="icon-menu-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+  <!-- Cabecera: logo a la izquierda, nombre al centro -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
+    <div class="grid grid-cols-[auto_1fr] md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 sm:gap-6">
+      <a href="/" class="flex items-center gap-3" aria-label="Tribuna Mochica, ir a la portada">
+        <img
+          src="/logo.jpg"
+          onerror="this.onerror=null; this.src='/logo-mochica.svg';"
+          alt=""
+          width="84"
+          height="84"
+          class="w-14 h-14 sm:w-[84px] sm:h-[84px] rounded-full object-cover"
+        />
+        <span class="hidden lg:block text-xs leading-snug text-subtle max-w-[150px]">
+          Periódico digital de Lambayeque y el norte del Perú
+        </span>
+      </a>
+      <div class="text-left md:text-center">
+        <a href="/" class="text-ink hover:no-underline">
+          {isHome ? (
+            <h1 class="font-cabecera font-black uppercase tracking-tight text-[30px] sm:text-6xl lg:text-7xl leading-[0.95]">
+              Tribuna Mochica
+            </h1>
+          ) : (
+            <p class="font-cabecera font-black uppercase tracking-tight text-[30px] sm:text-6xl lg:text-7xl leading-[0.95]">
+              Tribuna Mochica
+            </p>
+          )}
+        </a>
+        <p class="mt-1.5 sm:mt-2.5 text-[11px] sm:text-[13px] font-bold tracking-[0.18em] text-burgundy">
+          LA VOZ DEL VALLE LA LECHE
+        </p>
+        <p class="hidden sm:block mt-1 text-xs text-subtle">Director: Juan César Cabrejos Becerra</p>
       </div>
+      <div class="hidden md:block" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Franja con el escalonado mochica -->
+  <svg class="block w-full h-3.5 bg-ink" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="escalonado-mochica" width="28" height="14" patternUnits="userSpaceOnUse">
+        <path d="M0 14V10H4V6H8V2H14V6H18V10H22V14Z" fill="#A6321C"></path>
+      </pattern>
+    </defs>
+    <rect width="100%" height="14" fill="url(#escalonado-mochica)"></rect>
+  </svg>
+
+  <!-- MENÚ CELULAR (rojo) -->
+  <div class="md:hidden sticky top-0 z-30 bg-burgundy text-white">
+    <div class="flex items-center justify-between pl-4">
+      <nav aria-label="Secciones principales" class="flex items-center overflow-x-auto no-scrollbar text-sm font-bold whitespace-nowrap">
+        <a href="/" class="py-3 pr-3">Portada</a>
+        {CATEGORIAS.map((cat) => (
+          <a href={`/seccion/${getCategoriaSlug(cat)}`} class="py-3 px-2.5">{cat}</a>
+        ))}
+      </nav>
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu-panel"
+        aria-label="Abrir menú"
+        class="w-12 h-12 shrink-0 inline-flex items-center justify-center bg-burgundy-dark text-white"
+      >
+        <svg id="icon-menu-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg id="icon-menu-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
     </div>
 
-    <!-- Menú desplegable del celular -->
-    <div id="mobile-menu-panel" class="hidden bg-white border-b border-ink shadow-sm">
+    <div id="mobile-menu-panel" class="hidden bg-white text-ink border-b-4 border-burgundy shadow-md">
       <ul class="px-4 divide-y divide-line text-base">
         <li><a href="/" class="block py-3.5 font-semibold">Portada</a></li>
         <li><a href="/noticias" class="block py-3.5 font-semibold">Últimas noticias</a></li>
         {CATEGORIAS.map((cat) => (
           <li><a href={`/seccion/${getCategoriaSlug(cat)}`} class="block py-3.5 font-semibold">{cat}</a></li>
         ))}
-        <li><a href="/ediciones" class="block py-3.5 font-semibold">Ediciones impresas</a></li>
+        <li><a href="/ediciones" class="block py-3.5 font-semibold">Ediciones digitales</a></li>
         <li><a href="/noticias#buscar-noticias" class="block py-3.5 font-semibold">Buscar noticias</a></li>
         <li><a href="/enviar-noticia" class="block py-3.5 font-semibold text-burgundy">Envíanos tu noticia</a></li>
         <li><a href="/nosotros" class="block py-3.5 text-subtle">Quiénes somos</a></li>
@@ -102,26 +121,26 @@ const navLink = (activo: boolean) =>
     </div>
   </div>
 
-  <!-- NAVEGACIÓN ESCRITORIO -->
-  <nav aria-label="Secciones del diario" class="hidden md:block sticky top-0 z-30 bg-white">
+  <!-- MENÚ ESCRITORIO (rojo) -->
+  <nav aria-label="Secciones del diario" class="hidden md:block sticky top-0 z-30 bg-burgundy">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <ul class="flex items-center justify-center border-t-[3px] border-b border-ink text-sm font-semibold whitespace-nowrap">
+      <ul class="flex items-center text-sm font-bold whitespace-nowrap">
         <li><a href="/" class={navLink(activePath === '/')}>Portada</a></li>
-        <li class="border-l border-line"><a href="/noticias" class={navLink(activePath === '/noticias')}>Últimas noticias</a></li>
+        <li class="border-l border-white/30"><a href="/noticias" class={navLink(activePath === '/noticias')}>Últimas noticias</a></li>
         {CATEGORIAS.map((cat) => {
           const slug = getCategoriaSlug(cat);
           return (
-            <li class="border-l border-line">
+            <li class="border-l border-white/30">
               <a href={`/seccion/${slug}`} class={navLink(activePath === `/seccion/${slug}`)}>{cat}</a>
             </li>
           );
         })}
-        <li class="border-l border-line">
-          <a href="/ediciones" class={navLink(activePath.startsWith('/edicion'))}>Ediciones impresas</a>
+        <li class="border-l border-white/30">
+          <a href="/ediciones" class={navLink(activePath.startsWith('/edicion'))}>Ediciones digitales</a>
         </li>
-        <li class="border-l border-line">
+        <li class="ml-auto">
           <a href="/noticias#buscar-noticias" class={navLink(false)}>
-            <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <path d="m21 21-4.3-4.3"></path>
             </svg>

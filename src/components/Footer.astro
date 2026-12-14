@@ -3,60 +3,61 @@ import { CATEGORIAS, getCategoriaSlug } from '../lib/data';
 
 const year = new Date().getFullYear();
 ---
-<footer class="mt-16">
+<footer class="bg-ink text-[#D6D0C5] text-sm">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="border-t-[3px] border-ink pt-8 pb-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-0 text-sm">
+    <div class="py-10 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-0">
       <!-- Identidad -->
-      <div class="md:col-span-5 md:pr-8">
-        <p class="font-gotica text-4xl text-ink leading-none">Tribuna Mochica</p>
-        <p class="mt-3 text-subtle">La voz del Valle La Leche. Chiclayo, Lambayeque, Perú.</p>
-        <p class="mt-1 text-subtle">
-          Fundador y director: <span class="text-ink font-semibold">Juan César Cabrejos Becerra</span>
-        </p>
+      <div class="md:col-span-5 md:pr-8 flex items-start gap-4">
+        <img
+          src="/logo.jpg"
+          onerror="this.onerror=null; this.src='/logo-mochica.svg';"
+          alt=""
+          width="56"
+          height="56"
+          class="w-14 h-14 rounded-full object-cover shrink-0"
+        />
+        <div>
+          <p class="font-cabecera font-black uppercase tracking-tight text-2xl text-white leading-none">Tribuna Mochica</p>
+          <p class="mt-2">La voz del Valle La Leche. Chiclayo, Lambayeque, Perú.</p>
+          <p class="mt-1">Fundador y director: <span class="text-white font-semibold">Juan César Cabrejos Becerra</span></p>
+        </div>
       </div>
 
-      <!-- Secciones -->
-      <nav aria-label="Secciones" class="md:col-span-2 md:border-l md:border-line md:pl-6">
-        <h2 class="font-sans text-xs font-bold uppercase tracking-wide text-ink mb-3">Secciones</h2>
-        <ul class="space-y-2 text-subtle">
-          <li><a href="/" class="hover:text-ink hover:underline">Portada</a></li>
-          <li><a href="/noticias" class="hover:text-ink hover:underline">Últimas noticias</a></li>
+      <nav aria-label="Secciones" class="md:col-span-2 md:border-l md:border-white/15 md:pl-6">
+        <h2 class="font-sans text-xs font-bold uppercase tracking-wide text-white mb-3">Secciones</h2>
+        <ul class="space-y-2">
+          <li><a href="/" class="hover:text-white hover:underline">Portada</a></li>
+          <li><a href="/noticias" class="hover:text-white hover:underline">Últimas noticias</a></li>
           {CATEGORIAS.map((cat) => (
-            <li><a href={`/seccion/${getCategoriaSlug(cat)}`} class="hover:text-ink hover:underline">{cat}</a></li>
+            <li><a href={`/seccion/${getCategoriaSlug(cat)}`} class="hover:text-white hover:underline">{cat}</a></li>
           ))}
-          <li><a href="/ediciones" class="hover:text-ink hover:underline">Ediciones impresas</a></li>
+          <li><a href="/ediciones" class="hover:text-white hover:underline">Ediciones digitales</a></li>
         </ul>
       </nav>
 
-      <!-- El diario -->
-      <nav aria-label="El diario" class="md:col-span-2 md:border-l md:border-line md:pl-6">
-        <h2 class="font-sans text-xs font-bold uppercase tracking-wide text-ink mb-3">El diario</h2>
-        <ul class="space-y-2 text-subtle">
-          <li><a href="/nosotros" class="hover:text-ink hover:underline">Quiénes somos</a></li>
-          <li><a href="/enviar-noticia" class="hover:text-ink hover:underline">Envíanos tu noticia</a></li>
-          <li><a href="/rss.xml" class="hover:text-ink hover:underline">RSS</a></li>
-          <li><a href="/redaccion" class="hover:text-ink hover:underline">Redacción</a></li>
+      <nav aria-label="El diario" class="md:col-span-2 md:border-l md:border-white/15 md:pl-6">
+        <h2 class="font-sans text-xs font-bold uppercase tracking-wide text-white mb-3">El diario</h2>
+        <ul class="space-y-2">
+          <li><a href="/nosotros" class="hover:text-white hover:underline">Quiénes somos</a></li>
+          <li><a href="/enviar-noticia" class="hover:text-white hover:underline">Envíanos tu noticia</a></li>
+          <li><a href="/rss.xml" class="hover:text-white hover:underline">RSS</a></li>
+          <li><a href="/redaccion" class="hover:text-white hover:underline">Redacción</a></li>
         </ul>
       </nav>
 
-      <!-- Contacto -->
-      <div class="md:col-span-3 md:border-l md:border-line md:pl-6">
-        <h2 class="font-sans text-xs font-bold uppercase tracking-wide text-ink mb-3">Contacto</h2>
-        <p class="text-subtle">Notas de prensa, avisos y publicidad:</p>
+      <div class="md:col-span-3 md:border-l md:border-white/15 md:pl-6">
+        <h2 class="font-sans text-xs font-bold uppercase tracking-wide text-white mb-3">Contacto</h2>
+        <p>Notas de prensa, avisos y publicidad:</p>
         <p class="mt-2">
-          <a href="https://wa.me/51948100794" target="_blank" rel="noopener noreferrer" class="text-ink font-semibold hover:underline">
-            WhatsApp 948 100 794
-          </a>
+          <a href="https://wa.me/51948100794" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:underline">WhatsApp 948 100 794</a>
         </p>
         <p class="mt-1 break-all">
-          <a href="mailto:central.mochica.de.prensa@gmail.com" class="text-ink hover:underline">
-            central.mochica.de.prensa@gmail.com
-          </a>
+          <a href="mailto:central.mochica.de.prensa@gmail.com" class="text-white hover:underline">central.mochica.de.prensa@gmail.com</a>
         </p>
       </div>
     </div>
 
-    <div class="border-t border-line py-5 flex flex-col sm:flex-row items-center justify-between gap-1 text-xs text-subtle">
+    <div class="border-t border-white/15 py-5 flex flex-col sm:flex-row items-center justify-between gap-1 text-xs">
       <p>© {year} Tribuna Mochica. Todos los derechos reservados.</p>
       <p>Chiclayo, Lambayeque, Perú</p>
     </div>

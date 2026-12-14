@@ -1,0 +1,13 @@
+Rediseño Tribuna Mochica (versión 2)
+
+Reemplaza en el repositorio cada archivo por el de la misma ruta:
+
+tailwind.config.mjs
+src/styles/global.css
+src/layouts/Layout.astro
+src/components/Header.astro
+src/components/Footer.astro
+src/components/NoticiaCard.astro
+src/pages/index.astro
+
+No se toca el panel /redaccion.

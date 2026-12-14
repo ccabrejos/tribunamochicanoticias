@@ -3,32 +3,29 @@ import type { Noticia } from '../lib/data';
 
 interface Props {
   noticia: Noticia;
-  conFoto?: boolean;
 }
 
-const { noticia, conFoto = true } = Astro.props;
+const { noticia } = Astro.props;
 ---
-<article class="border-t border-ink pt-4">
-  {conFoto && (
-    <a href={`/noticia/${noticia.slug}`} class="block bg-surface aspect-[3/2] mb-3 overflow-hidden">
-      <img
-        src={noticia.imagen}
-        onerror="this.onerror=null; this.src='/noticias/ultima-noticia.jpg';"
-        alt={noticia.altImagen || noticia.titular}
-        width="800"
-        height="533"
-        class="w-full h-full object-cover"
-        loading="lazy"
-        decoding="async"
-      />
-    </a>
-  )}
-  <p class="text-xs text-subtle mb-1.5">
+<article>
+  <a href={`/noticia/${noticia.slug}`} class="block bg-surface aspect-[3/2] mb-3 overflow-hidden">
+    <img
+      src={noticia.imagen}
+      onerror="this.onerror=null; this.src='/noticias/ultima-noticia.jpg';"
+      alt={noticia.altImagen || noticia.titular}
+      width="800"
+      height="533"
+      class="w-full h-full object-cover"
+      loading="lazy"
+      decoding="async"
+    />
+  </a>
+  <p class="text-xs text-subtle mb-1">
     <span class="font-bold text-burgundy">{noticia.categoria}</span>
     <span aria-hidden="true"> · </span>
     <time datetime={noticia.fechaIso}>{noticia.fecha}</time>
   </p>
-  <h3 class="font-serif text-[22px] font-semibold text-ink leading-[1.2]">
+  <h3 class="font-serif text-[22px] font-bold text-ink leading-[1.2]">
     <a href={`/noticia/${noticia.slug}`} class="titular-link">{noticia.titular}</a>
   </h3>
   {noticia.bajada && (

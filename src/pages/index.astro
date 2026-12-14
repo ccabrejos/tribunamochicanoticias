@@ -1,7 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import NoticiaCard from '../components/NoticiaCard.astro';
-import EdicionCard from '../components/EdicionCard.astro';
 import { getNoticias, getEdiciones } from '../lib/data';
 
 Astro.response.headers.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
@@ -11,25 +10,34 @@ const [noticias, ediciones] = await Promise.all([getNoticias(), getEdiciones()])
 const esOpinion = (categoria: string) =>
   String(categoria || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes('opinion');
 
+const iniciales = (nombre: string) =>
+  String(nombre || 'TM')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || '')
+    .join('');
+
+// Franja "Lo último": los 3 titulares más recientes.
+const ultimos = noticias.slice(0, 3);
+
 // Nota principal: la más reciente.
 const noticiaPrincipal = noticias[0] || null;
 const resto = noticias.slice(1);
 
-// Columna lateral: hasta 2 columnas de opinión + 1 nota con foto + 1 nota solo con titular.
+// Columna lateral: hasta 2 columnas de opinión + 1 nota con foto.
 const opiniones = resto.filter((n) => esOpinion(n.categoria)).slice(0, 2);
-const informativas = resto.filter((n) => !esOpinion(n.categoria));
-const lateralConFoto = informativas[0] || null;
-const lateralTexto = informativas[1] || null;
+const lateralConFoto = resto.find((n) => !esOpinion(n.categoria)) || null;
 
 const usados = new Set(
-  [noticiaPrincipal, ...opiniones, lateralConFoto, lateralTexto].filter(Boolean).map((n) => n!.slug)
+  [noticiaPrincipal, ...opiniones, lateralConFoto].filter(Boolean).map((n) => n!.slug)
 );
 const masNoticias = resto.filter((n) => !usados.has(n.slug)).slice(0, 9);
 
 const edicionesAnteriores = ediciones.slice(0, 4);
 
-// Si la última edición PDF tiene más de 45 días, la portada muestra solo un acceso discreto
-// al archivo. Cuando se sube una edición nueva, el bloque grande vuelve a aparecer solo.
+// Si la última edición PDF tiene más de 45 días, la banda muestra solo el acceso al archivo,
+// sin portadas. Cuando se sube una edición nueva, las portadas vuelven a aparecer solas.
 const DIAS_EDICION_RECIENTE = 45;
 const ultimaEdicionMs = ediciones[0]?.fechaIso ? Date.parse(`${ediciones[0].fechaIso}T12:00:00-05:00`) : NaN;
 const hayEdicionReciente =
@@ -37,173 +45,196 @@ const hayEdicionReciente =
 ---
 <Layout
   title="Tribuna Mochica | Noticias de Lambayeque, Chiclayo y Perú"
-  description="Periódico digital de Lambayeque, Chiclayo y el norte del Perú dirigido por Juan César Cabrejos Becerra. Actualidad local, regional, opinión y ediciones PDF."
+  description="Periódico digital de Lambayeque, Chiclayo y el norte del Perú dirigido por Juan César Cabrejos Becerra. Actualidad local, regional, opinión y ediciones digitales."
   image="/og-default.jpg"
   activePath="/"
 >
-  <main id="contenido-principal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- PRIMERA PLANA: nota principal + columna lateral -->
-    <section aria-label="Primera plana" class="grid grid-cols-1 lg:grid-cols-12 pt-6 sm:pt-8 pb-10 border-b border-ink">
-      <!-- Nota principal -->
-      <div class="lg:col-span-8 lg:pr-8 lg:border-r lg:border-line">
-        {noticiaPrincipal ? (
-          <article>
-            <p class="text-[13px] font-bold text-burgundy mb-2">{noticiaPrincipal.categoria}</p>
-            <h2 class="font-serif text-[32px] sm:text-[44px] lg:text-[52px] font-semibold text-ink leading-[1.06] tracking-tight">
-              <a href={`/noticia/${noticiaPrincipal.slug}`} class="titular-link">{noticiaPrincipal.titular}</a>
-            </h2>
-            {noticiaPrincipal.bajada && (
-              <p class="mt-4 font-serif text-lg sm:text-xl text-muted leading-snug">{noticiaPrincipal.bajada}</p>
-            )}
-            <p class="mt-3 text-[13px] text-subtle">
-              Por <span class="text-ink font-semibold">{noticiaPrincipal.autor}</span>
-              <span aria-hidden="true"> · </span>
-              <time datetime={noticiaPrincipal.fechaIso}>{noticiaPrincipal.fecha}</time>
-            </p>
-            <a href={`/noticia/${noticiaPrincipal.slug}`} class="block mt-5 bg-surface aspect-[3/2] overflow-hidden" >
-              <img
-                src={noticiaPrincipal.imagen}
-                onerror="this.onerror=null; this.src='/noticias/ultima-noticia.jpg';"
-                alt={noticiaPrincipal.altImagen || noticiaPrincipal.titular}
-                width="1200"
-                height="800"
-                class="w-full h-full object-cover"
-                loading="eager"
-                fetchpriority="high"
-                decoding="async"
-              />
-            </a>
-            {noticiaPrincipal.altImagen && noticiaPrincipal.altImagen !== noticiaPrincipal.titular && (
-              <p class="mt-2 text-xs text-subtle leading-snug">{noticiaPrincipal.altImagen}</p>
-            )}
-          </article>
-        ) : (
-          <p class="py-16 text-center text-subtle">Aún no hay noticias publicadas.</p>
-        )}
+  <main id="contenido-principal">
+    <!-- LO ÚLTIMO -->
+    {ultimos.length > 0 && (
+      <div class="border-b border-line">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3.5 text-sm whitespace-nowrap overflow-x-auto no-scrollbar">
+          <span class="bg-ink text-white text-xs font-extrabold px-2.5 py-1 tracking-wide shrink-0">LO ÚLTIMO</span>
+          {ultimos.map((item, idx) => (
+            <>
+              <a href={`/noticia/${item.slug}`} class="font-semibold hover:underline">{item.titular}</a>
+              {idx < ultimos.length - 1 && <span class="text-burgundy text-xs" aria-hidden="true">■</span>}
+            </>
+          ))}
+        </div>
       </div>
+    )}
 
-      <!-- Columna lateral -->
-      <aside class="lg:col-span-4 lg:pl-7 mt-10 lg:mt-0">
-        {opiniones.length > 0 && (
-          <section aria-label="Opinión">
-            <h2 class="font-sans text-[13px] font-extrabold uppercase tracking-wide text-ink pb-2 border-b-2 border-ink">
-              <a href="/seccion/opinion" class="hover:text-burgundy">Opinión</a>
-            </h2>
-            {opiniones.map((item) => (
-              <article class="py-4 border-b border-line">
-                <h3 class="font-serif text-[21px] font-semibold italic text-ink leading-[1.2]">
-                  <a href={`/noticia/${item.slug}`} class="titular-link">{item.titular}</a>
-                </h3>
-                {item.autor && <p class="mt-1.5 text-[13px] text-subtle">{item.autor}</p>}
-              </article>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- PRIMERA PLANA -->
+      <section aria-label="Primera plana" class="grid grid-cols-1 lg:grid-cols-12 pt-6 sm:pt-7 pb-8 sm:pb-10 border-b-[3px] border-ink">
+        <!-- Nota principal -->
+        <div class="lg:col-span-8 lg:pr-8 lg:border-r lg:border-line">
+          {noticiaPrincipal ? (
+            <article>
+              <a href={`/noticia/${noticiaPrincipal.slug}`} class="relative block bg-surface aspect-[16/10] overflow-hidden">
+                <img
+                  src={noticiaPrincipal.imagen}
+                  onerror="this.onerror=null; this.src='/noticias/ultima-noticia.jpg';"
+                  alt={noticiaPrincipal.altImagen || noticiaPrincipal.titular}
+                  width="1200"
+                  height="750"
+                  class="w-full h-full object-cover"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+                <span class="absolute left-0 bottom-0 bg-burgundy text-white text-xs sm:text-[13px] font-extrabold uppercase px-3 py-1.5">
+                  {noticiaPrincipal.categoria}
+                </span>
+              </a>
+              <h2 class="mt-4 font-serif text-[30px] sm:text-[42px] lg:text-[48px] font-bold text-ink leading-[1.05] tracking-tight">
+                <a href={`/noticia/${noticiaPrincipal.slug}`} class="titular-link">{noticiaPrincipal.titular}</a>
+              </h2>
+              {noticiaPrincipal.bajada && (
+                <p class="mt-3 font-serif text-lg sm:text-xl text-muted leading-snug">{noticiaPrincipal.bajada}</p>
+              )}
+              <p class="mt-3 text-[13px] text-subtle">
+                Por <span class="text-ink font-bold">{noticiaPrincipal.autor}</span>
+                <span aria-hidden="true"> · </span>
+                <time datetime={noticiaPrincipal.fechaIso}>{noticiaPrincipal.fecha}</time>
+              </p>
+            </article>
+          ) : (
+            <p class="py-16 text-center text-subtle">Aún no hay noticias publicadas.</p>
+          )}
+        </div>
+
+        <!-- Columna lateral -->
+        <aside class="lg:col-span-4 lg:pl-7 mt-10 lg:mt-0">
+          {opiniones.length > 0 && (
+            <section aria-label="Opinión">
+              <h2 class="flex items-center gap-2.5 font-sans text-sm font-black">
+                <a href="/seccion/opinion" class="bg-ink text-white px-2.5 py-1 hover:no-underline">OPINIÓN</a>
+                <span class="flex-1 h-[3px] bg-ink" aria-hidden="true"></span>
+              </h2>
+              {opiniones.map((item) => (
+                <article class="flex gap-3.5 py-4 border-b border-line">
+                  <span class="w-14 h-14 rounded-full bg-burgundy text-white font-serif text-lg font-bold flex items-center justify-center shrink-0" aria-hidden="true">
+                    {iniciales(item.autor)}
+                  </span>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-burgundy mb-1">{item.autor || 'Columna'}</p>
+                    <h3 class="font-serif text-xl font-semibold italic text-ink leading-[1.2]">
+                      <a href={`/noticia/${item.slug}`} class="titular-link">{item.titular}</a>
+                    </h3>
+                  </div>
+                </article>
+              ))}
+            </section>
+          )}
+
+          {lateralConFoto && (
+            <article class={opiniones.length > 0 ? 'pt-5' : ''}>
+              <a href={`/noticia/${lateralConFoto.slug}`} class="relative block bg-surface aspect-[4/3] overflow-hidden">
+                <img
+                  src={lateralConFoto.imagen}
+                  onerror="this.onerror=null; this.src='/noticias/ultima-noticia.jpg';"
+                  alt={lateralConFoto.altImagen || lateralConFoto.titular}
+                  width="600"
+                  height="450"
+                  class="w-full h-full object-cover"
+                  loading="eager"
+                  decoding="async"
+                />
+                <span class="absolute left-0 bottom-0 bg-ink text-white text-xs font-extrabold uppercase px-2.5 py-1">
+                  {lateralConFoto.categoria}
+                </span>
+              </a>
+              <h3 class="mt-2.5 font-serif text-[22px] font-bold text-ink leading-[1.2]">
+                <a href={`/noticia/${lateralConFoto.slug}`} class="titular-link">{lateralConFoto.titular}</a>
+              </h3>
+              <p class="mt-1.5 text-xs text-subtle"><time datetime={lateralConFoto.fechaIso}>{lateralConFoto.fecha}</time></p>
+            </article>
+          )}
+        </aside>
+      </section>
+
+      <!-- MÁS NOTICIAS -->
+      {masNoticias.length > 0 && (
+        <section aria-label="Más noticias" class="pt-7 pb-10">
+          <h2 class="flex items-center gap-3 mb-6">
+            <span class="bg-burgundy text-white font-sans text-base font-black px-3.5 py-1.5 tracking-wide">MÁS NOTICIAS</span>
+            <span class="flex-1 h-[3px] bg-burgundy" aria-hidden="true"></span>
+            <a href="/noticias" class="font-sans text-[13px] font-bold text-ink hover:text-burgundy hover:underline">Ver todas</a>
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
+            {masNoticias.map((noticia) => (
+              <NoticiaCard noticia={noticia} />
             ))}
-          </section>
-        )}
-
-        {lateralConFoto && (
-          <article class="pt-5 pb-4 border-b border-line">
-            <a href={`/noticia/${lateralConFoto.slug}`} class="block bg-surface aspect-[4/3] overflow-hidden mb-3" >
-              <img
-                src={lateralConFoto.imagen}
-                onerror="this.onerror=null; this.src='/noticias/ultima-noticia.jpg';"
-                alt={lateralConFoto.altImagen || lateralConFoto.titular}
-                width="600"
-                height="450"
-                class="w-full h-full object-cover"
-                loading="eager"
-                decoding="async"
-              />
-            </a>
-            <p class="text-xs text-subtle mb-1">
-              <span class="font-bold text-burgundy">{lateralConFoto.categoria}</span>
-              <span aria-hidden="true"> · </span>
-              <time datetime={lateralConFoto.fechaIso}>{lateralConFoto.fecha}</time>
-            </p>
-            <h3 class="font-serif text-xl font-semibold text-ink leading-[1.22]">
-              <a href={`/noticia/${lateralConFoto.slug}`} class="titular-link">{lateralConFoto.titular}</a>
-            </h3>
-          </article>
-        )}
-
-        {lateralTexto && (
-          <article class="py-4">
-            <p class="text-xs text-subtle mb-1">
-              <span class="font-bold text-burgundy">{lateralTexto.categoria}</span>
-              <span aria-hidden="true"> · </span>
-              <time datetime={lateralTexto.fechaIso}>{lateralTexto.fecha}</time>
-            </p>
-            <h3 class="font-serif text-xl font-semibold text-ink leading-[1.22]">
-              <a href={`/noticia/${lateralTexto.slug}`} class="titular-link">{lateralTexto.titular}</a>
-            </h3>
-            {lateralTexto.bajada && (
-              <p class="mt-1.5 font-serif text-base text-muted leading-relaxed line-clamp-3">{lateralTexto.bajada}</p>
-            )}
-          </article>
-        )}
-      </aside>
-    </section>
-
-    <!-- MÁS NOTICIAS -->
-    {masNoticias.length > 0 && (
-      <section aria-label="Más noticias" class="pt-8 pb-10 border-b border-ink">
-        <div class="flex items-baseline justify-between gap-4 mb-6">
-          <h2 class="font-serif text-[28px] font-bold text-ink">Más noticias</h2>
-          <a href="/noticias" class="text-[13px] font-semibold text-ink hover:text-burgundy hover:underline">Todas las noticias</a>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
-          {masNoticias.map((noticia) => (
-            <NoticiaCard noticia={noticia} />
-          ))}
-        </div>
-      </section>
-    )}
-
-    <!-- EDICIONES IMPRESAS (solo si hay una edición reciente) -->
-    {hayEdicionReciente && (
-      <section aria-label="Ediciones impresas" class="pt-8 pb-10 border-b border-ink">
-        <div class="flex items-baseline justify-between gap-4 mb-6">
-          <h2 class="font-serif text-[28px] font-bold text-ink">Ediciones impresas</h2>
-          <a href="/ediciones" class="text-[13px] font-semibold text-ink hover:text-burgundy hover:underline">Ver el archivo</a>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {edicionesAnteriores.map((edicion, idx) => (
-            <EdicionCard edicion={edicion} isLatest={idx === 0} />
-          ))}
-        </div>
-      </section>
-    )}
-
-    <!-- FRANJA: archivo + participación ciudadana -->
-    <section class="grid grid-cols-1 md:grid-cols-2 py-6 border-b-[3px] border-ink">
-      {!hayEdicionReciente && ediciones.length > 0 ? (
-        <div class="md:pr-8 md:border-r md:border-line pb-6 md:pb-0 border-b border-line md:border-b-0">
-          <h2 class="font-serif text-xl font-bold text-ink">Ediciones impresas</h2>
-          <p class="mt-1.5 font-serif text-base text-muted leading-relaxed">
-            El archivo del semanario en PDF, para leer en pantalla o descargar.
-            <a href="/ediciones" class="font-semibold text-ink underline underline-offset-4 hover:text-burgundy">Ir al archivo</a>
-          </p>
-        </div>
-      ) : (
-        <div class="md:pr-8 md:border-r md:border-line pb-6 md:pb-0 border-b border-line md:border-b-0">
-          <h2 class="font-serif text-xl font-bold text-ink">Últimas noticias</h2>
-          <p class="mt-1.5 font-serif text-base text-muted leading-relaxed">
-            Todo lo publicado, de lo más reciente a lo más antiguo, con buscador.
-            <a href="/noticias" class="font-semibold text-ink underline underline-offset-4 hover:text-burgundy">Ver todas</a>
-          </p>
-        </div>
+          </div>
+        </section>
       )}
-      <div class="md:pl-8 pt-6 md:pt-0">
-        <h2 class="font-serif text-xl font-bold text-ink">¿Pasó algo en tu barrio?</h2>
-        <p class="mt-1.5 font-serif text-base text-muted leading-relaxed">
-          Escríbenos al WhatsApp
-          <a
-            href="https://wa.me/51948100794?text=Hola%20Tribuna%20Mochica%2C%20quisiera%20compartir%20una%20noticia."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold text-ink underline underline-offset-4 hover:text-burgundy"
-          >948 100 794</a>
-          con fotos y datos. La redacción lo revisa.
-        </p>
+    </div>
+
+    <!-- BANDA NEGRA: EDICIONES DIGITALES -->
+    {ediciones.length > 0 && (
+      <section aria-label="Ediciones digitales" class="bg-ink text-white">
+        <div class={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 ${hayEdicionReciente ? 'grid grid-cols-1 lg:grid-cols-12 gap-8 items-center' : 'flex flex-col sm:flex-row sm:items-center justify-between gap-5'}`}>
+          <div class={hayEdicionReciente ? 'lg:col-span-4' : ''}>
+            <h2 class="font-serif text-[28px] sm:text-[30px] font-bold">Ediciones digitales</h2>
+            <p class="mt-2 font-serif text-[17px] text-[#D6D0C5] leading-relaxed">
+              El semanario completo en PDF, para leer en pantalla o descargar gratis.
+            </p>
+            {hayEdicionReciente && (
+              <a href="/ediciones" class="inline-block mt-4 bg-burgundy text-white text-sm font-bold px-4 py-3 hover:bg-burgundy-dark">
+                Ver todas las ediciones
+              </a>
+            )}
+          </div>
+          {hayEdicionReciente ? (
+            <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {edicionesAnteriores.map((edicion) => (
+                <a href={`/edicion/${edicion.numero}`} class="block group">
+                  <span class="block aspect-[3/4] bg-ink-soft overflow-hidden">
+                    <img
+                      src={edicion.portadaImg}
+                      onerror="this.onerror=null; this.src='/ediciones/portada-placeholder.svg';"
+                      alt={`Portada de la edición N.° ${edicion.numero}`}
+                      width="300"
+                      height="400"
+                      class="w-full h-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </span>
+                  <span class="block mt-2 text-xs text-[#D6D0C5] group-hover:text-white">
+                    Edición N.° {edicion.numero} · {edicion.fecha}
+                  </span>
+                </a>
+              ))}
+            </div>
+          ) : (
+            <a href="/ediciones" class="shrink-0 self-start sm:self-auto bg-burgundy text-white text-sm font-bold px-4 py-3 hover:bg-burgundy-dark">
+              Ver todas las ediciones
+            </a>
+          )}
+        </div>
+      </section>
+    )}
+
+    <!-- BANDA ROJA: PARTICIPACIÓN CIUDADANA -->
+    <section class="bg-burgundy text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div>
+          <h2 class="font-serif text-[26px] sm:text-[28px] font-bold">¿Pasó algo en tu barrio?</h2>
+          <p class="mt-1.5 font-serif text-[17px] text-[#FBEAE5]">
+            Cuéntanos con fotos y datos. La redacción de Tribuna Mochica lo revisa.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/51948100794?text=Hola%20Tribuna%20Mochica%2C%20quisiera%20compartir%20una%20noticia."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="shrink-0 self-start md:self-auto bg-white text-ink text-[15px] font-extrabold px-5 py-3.5 hover:bg-[#F4F1EA]"
+        >
+          Escribir al WhatsApp 948 100 794
+        </a>
       </div>
     </section>
   </main>

@@ -26,7 +26,7 @@ export default {
       fontFamily: {
         serif: ['Newsreader', 'Georgia', '"Times New Roman"', 'serif'],
         sans: ['"Libre Franklin"', 'Arial', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
-        gotica: ['"UnifrakturMaguntia"', 'Georgia', 'serif'],
+        cabecera: ['"Playfair Display"', 'Georgia', '"Times New Roman"', 'serif'],
       },
     },
   },
