@@ -4,26 +4,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: '#111111',
-        'ink-soft': '#1A1A1A',
-        muted: '#525252',
-        subtle: '#595959',
-        line: '#E5E5E5',
-        surface: '#FAFAFA',
+        ink: '#161412',
+        'ink-soft': '#2A2622',
+        muted: '#3A3631',
+        subtle: '#57524B',
+        line: '#D9D4CA',
+        surface: '#F4F1EA',
         paper: '#F7F5F0',
+        // Se mantiene el nombre "burgundy" para no romper las clases existentes,
+        // pero ahora es el rojo ladrillo mochica de la nueva identidad.
         burgundy: {
-          DEFAULT: '#7A0C16',
-          dark: '#5C0910',
-          soft: '#FDF2F3',
+          DEFAULT: '#A6321C',
+          dark: '#7F2414',
+          soft: '#F8ECE8',
         },
         gold: {
-          DEFAULT: '#B58E2D',
-          soft: '#FBF7EB',
+          DEFAULT: '#A6321C',
+          soft: '#F8ECE8',
         },
       },
       fontFamily: {
-        serif: ['"Playfair Display"', 'Georgia', '"Times New Roman"', 'serif'],
-        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        serif: ['Newsreader', 'Georgia', '"Times New Roman"', 'serif'],
+        sans: ['"Libre Franklin"', 'Arial', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        gotica: ['"UnifrakturMaguntia"', 'Georgia', 'serif'],
       },
     },
   },
