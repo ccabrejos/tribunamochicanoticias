@@ -20,7 +20,7 @@ export interface Props {
 
 const {
   title = 'Tribuna Mochica | Noticias de Lambayeque, Chiclayo y Perú',
-  description = 'Periódico digital de Lambayeque, Chiclayo y Perú dirigido por Juan César Cabrejos Becerra. Actualidad regional, nacional, opinión y ediciones PDF.',
+  description = 'Periódico digital de Lambayeque, Chiclayo y el norte del Perú dirigido por Juan César Cabrejos Becerra. Actualidad local, regional, opinión y ediciones PDF.',
   image = '/og-default.jpg',
   hideChrome = false,
   activePath = Astro.url.pathname,
@@ -58,7 +58,13 @@ const orgSchema = {
     name: 'Juan César Cabrejos Becerra',
     url: `${siteURL}/nosotros`,
   },
+  foundingLocation: {
+    '@type': 'Place',
+    name: 'Chiclayo, Lambayeque, Perú',
+  },
   publishingPrinciples: `${siteURL}/nosotros`,
+  correctionsPolicy: `${siteURL}/nosotros`,
+  masthead: `${siteURL}/nosotros`,
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Chiclayo',
@@ -74,8 +80,8 @@ const orgSchema = {
   knowsAbout: [
     'Noticias de Lambayeque',
     'Actualidad de Chiclayo',
-    'Política y desarrollo regional en Perú',
-    'Cultura y deportes en Lambayeque',
+    'Gestión pública y desarrollo regional en el norte del Perú',
+    'Opinión y periodismo ciudadano en el Valle La Leche',
   ],
   contactPoint: {
     '@type': 'ContactPoint',
@@ -118,6 +124,7 @@ const extraSchemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
     <link rel="alternate" type="application/rss+xml" title="Tribuna Mochica — RSS Noticias" href={`${siteURL}/rss.xml`} />
+    <link rel="alternate" type="text/plain" title="Tribuna Mochica — LLMs.txt" href={`${siteURL}/llms.txt`} />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />

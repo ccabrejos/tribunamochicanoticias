@@ -1,5 +1,14 @@
 import type { APIRoute } from 'astro';
-import { getEdiciones, getNoticias } from '../lib/data';
+import { CATEGORIAS, getEdiciones, getNoticias } from '../lib/data';
+
+function cleanExcerpt(text: string, maxLen = 360): string {
+  const flat = String(text || '')
+    .replace(/[#*_`>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (flat.length <= maxLen) return flat;
+  return `${flat.slice(0, maxLen).replace(/\s+\S*$/, '')}…`;
+}
 
 export const GET: APIRoute = async ({ site }) => {
   const baseUrl = (site ? site.toString() : 'https://www.tribunamochica.com').replace(/\/$/, '');
@@ -7,11 +16,11 @@ export const GET: APIRoute = async ({ site }) => {
 
   const newsLines = noticias
     .slice(0, 30)
-    .map(
-      (n) =>
-        `- [${n.titular}](${baseUrl}/noticia/${n.slug}) | Sección: ${n.categoria} | Fecha: ${n.fechaIso} | Autor: ${n.autor}\n  Resumen: ${n.bajada}`
-    )
-    .join('\n');
+    .map((n) => {
+      const extracto = cleanExcerpt(n.contenido, 340);
+      return `- [${n.titular}](${baseUrl}/noticia/${n.slug}) | Sección: ${n.categoria} | Fecha: ${n.fechaIso} | Autor: ${n.autor}\n  Resumen: ${n.bajada}${extracto ? `\n  Extracto: ${extracto}` : ''}`;
+    })
+    .join('\n\n');
 
   const edicionLines = ediciones
     .slice(0, 10)
@@ -23,7 +32,10 @@ export const GET: APIRoute = async ({ site }) => {
 
   const body = `# Tribuna Mochica — Índice Completo para Motores de IA (llms-full.txt)
 
-> Periódico digital y semanario informativo regional de Lambayeque, Chiclayo y Perú. Fundado y dirigido por Juan César Cabrejos Becerra. Acceso libre y gratuito.
+> Periódico digital y semanario informativo regional de Lambayeque, Chiclayo y el norte del Perú. Fundado y dirigido por Juan César Cabrejos Becerra. Acceso libre y gratuito.
+
+- Secciones editoriales activas: ${CATEGORIAS.join(', ')}
+- Actualizado: ${new Date().toISOString()}
 
 ## Últimas noticias publicadas
 ${newsLines || '- Sin noticias publicadas actualmente.'}

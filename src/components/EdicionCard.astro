@@ -4,27 +4,37 @@ import type { Edicion } from '../lib/data';
 interface Props {
   edicion: Edicion;
   isLatest?: boolean;
+  dark?: boolean;
 }
 
-const { edicion, isLatest = false } = Astro.props;
+const { edicion, isLatest = false, dark = false } = Astro.props;
 ---
 <article
-  class="group flex flex-col bg-white border border-line hover:border-ink/40 transition-colors"
+  class={`group flex flex-col transition-all duration-200 ${
+    dark
+      ? 'bg-ink-soft border border-white/15 hover:border-gold/60'
+      : 'bg-white border border-line hover:border-ink/40'
+  }`}
   data-edicion-card
   data-search={`${edicion.numero} ${edicion.fecha} ${edicion.titular} ${edicion.bajada}`.toLowerCase()}
 >
-  <a href={`/edicion/${edicion.numero}`} class="relative block aspect-[3/4] bg-surface overflow-hidden border-b border-line">
+  <a
+    href={`/edicion/${edicion.numero}`}
+    class={`relative block aspect-[3/4] overflow-hidden border-b ${
+      dark ? 'bg-black/40 border-white/10' : 'bg-surface border-line'
+    }`}
+  >
     <img
       src={edicion.portadaImg}
       onerror="this.onerror=null; this.src='/ediciones/portada-placeholder.svg';"
       alt={`Portada Edición N.° ${edicion.numero}`}
       width="600"
       height="800"
-      class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+      class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
       loading="lazy"
       decoding="async"
     />
-    <span class="absolute top-3 left-3 px-2.5 py-1 text-xs font-bold uppercase tracking-wider bg-ink text-white">
+    <span class="absolute top-3 left-3 px-2.5 py-1 text-xs font-bold uppercase tracking-wider bg-ink/90 text-white border border-white/15">
       Edición N.° {edicion.numero}
     </span>
     {isLatest && (
@@ -35,29 +45,41 @@ const { edicion, isLatest = false } = Astro.props;
   </a>
 
   <div class="p-4 flex-1 flex flex-col">
-    <p class="text-xs text-subtle mb-1">{edicion.fecha}</p>
-    <h3 class="font-serif text-lg font-bold text-ink leading-snug group-hover:text-burgundy transition-colors">
+    <p class={`text-xs mb-1 ${dark ? 'text-white/60' : 'text-subtle'}`}>{edicion.fecha}</p>
+    <h3
+      class={`font-serif text-lg font-bold leading-snug transition-colors ${
+        dark ? 'text-white group-hover:text-gold' : 'text-ink group-hover:text-burgundy'
+      }`}
+    >
       <a href={`/edicion/${edicion.numero}`}>{edicion.titular}</a>
     </h3>
     {edicion.bajada && (
-      <p class="mt-2 text-xs text-muted leading-relaxed line-clamp-2 flex-1">
+      <p class={`mt-2 text-xs leading-relaxed line-clamp-2 flex-1 ${dark ? 'text-white/70' : 'text-muted'}`}>
         {edicion.bajada}
       </p>
     )}
-    <div class="mt-4 pt-3 border-t border-line flex items-center gap-2">
+    <div class={`mt-4 pt-3 border-t flex items-center gap-2 ${dark ? 'border-white/15' : 'border-line'}`}>
       <button
         type="button"
         data-open-pdf
         data-pdf={edicion.archivoPdf}
         data-title={`Edición N.° ${edicion.numero} (${edicion.fecha})`}
-        class="flex-1 px-3 py-2 text-xs font-semibold bg-ink text-white hover:bg-burgundy transition-colors text-center"
+        class={`flex-1 px-3 py-2 text-xs font-semibold transition-colors text-center ${
+          dark
+            ? 'bg-burgundy text-white hover:bg-burgundy-dark'
+            : 'bg-ink text-white hover:bg-burgundy'
+        }`}
       >
         Leer PDF
       </button>
       <a
         href={edicion.archivoPdf}
         download
-        class="px-3 py-2 text-xs font-semibold border border-line text-ink hover:border-ink transition-colors text-center"
+        class={`px-3 py-2 text-xs font-semibold border transition-colors text-center ${
+          dark
+            ? 'border-white/25 text-white/90 hover:border-white hover:text-white'
+            : 'border-line text-ink hover:border-ink'
+        }`}
         title="Descargar archivo PDF"
       >
         Descargar

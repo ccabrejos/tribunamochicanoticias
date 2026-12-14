@@ -5,10 +5,7 @@ import fallbackEdiciones from '../data/ediciones.json';
 export const CATEGORIAS = [
   'Lambayeque',
   'Regional',
-  'Nacional',
   'Opinión',
-  'Cultura',
-  'Deportes',
 ] as const;
 
 export interface CategoriaMeta {
@@ -29,24 +26,9 @@ export const CATEGORIAS_META: CategoriaMeta[] = [
     descripcion: 'Actualidad regional, obras, clima, gestión pública y desarrollo del norte peruano en Tribuna Mochica.',
   },
   {
-    nombre: 'Nacional',
-    slug: 'nacional',
-    descripcion: 'Cobertura nacional de política, economía, salud, educación y sociedad en el Perú desde Tribuna Mochica.',
-  },
-  {
     nombre: 'Opinión',
     slug: 'opinion',
     descripcion: 'Columnas editoriales, análisis y tribuna ciudadana sobre la realidad de Lambayeque y el Perú.',
-  },
-  {
-    nombre: 'Cultura',
-    slug: 'cultura',
-    descripcion: 'Identidad mochica, historia, arte, educación y agenda cultural de Lambayeque y Chiclayo.',
-  },
-  {
-    nombre: 'Deportes',
-    slug: 'deportes',
-    descripcion: 'Resultados, crónicas y actualidad del deporte en Lambayeque, Chiclayo y todo el Perú.',
   },
 ];
 
@@ -94,6 +76,7 @@ export interface Noticia {
   autor: string;
   fecha: string;
   fechaIso: string;
+  createdAt?: string;
   updatedAt?: string;
   imagen: string;
   altImagen: string;
@@ -126,6 +109,7 @@ function mapFallbackNoticias(): Noticia[] {
     autor: n.autor || 'Redacción Tribuna Mochica',
     fecha: n.fecha,
     fechaIso: n.fechaIso || '2026-09-04',
+    createdAt: n.fechaIso || '2026-09-04',
     updatedAt: n.fechaIso || '2026-09-04',
     imagen: n.imagen || '/noticias/ultima-noticia.jpg',
     altImagen: n.altImagen || n.titular,
@@ -176,6 +160,7 @@ export async function getNoticias(categoria?: string): Promise<Noticia[]> {
           autor: row.autor || 'Juan César Cabrejos Becerra',
           fecha: row.fecha_texto,
           fechaIso: row.fecha_iso,
+          createdAt: row.created_at || row.fecha_iso,
           updatedAt: row.updated_at || row.created_at || row.fecha_iso,
           imagen: row.imagen_url || '/noticias/ultima-noticia.jpg',
           altImagen: row.alt_imagen || row.titular,
@@ -217,6 +202,7 @@ export async function getNoticiaBySlug(slug: string): Promise<Noticia | null> {
           autor: data.autor || 'Juan César Cabrejos Becerra',
           fecha: data.fecha_texto,
           fechaIso: data.fecha_iso,
+          createdAt: data.created_at || data.fecha_iso,
           updatedAt: data.updated_at || data.created_at || data.fecha_iso,
           imagen: data.imagen_url || '/noticias/ultima-noticia.jpg',
           altImagen: data.alt_imagen || data.titular,

@@ -24,6 +24,24 @@
   height: 5px;
 }
 
+.double-rule-light {
+  border-top: 2px solid rgba(255, 255, 255, 0.28);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  height: 5px;
+}
+
+/* Letra capitular clásica de periódico en el primer párrafo de cada noticia */
+.editorial-dropcap > p:first-of-type::first-letter {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  float: left;
+  font-size: 3.4rem;
+  line-height: 0.85;
+  font-weight: 900;
+  color: #7A0C16;
+  padding-right: 0.55rem;
+  padding-top: 0.2rem;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
