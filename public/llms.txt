@@ -1,12 +1,12 @@
 # Tribuna Mochica — Noticias de Lambayeque, Chiclayo y Perú
 
-> Periódico digital y semanario informativo regional de Lambayeque, Chiclayo y Perú. Fundado y dirigido por Juan César Cabrejos Becerra.
+> Periódico digital y semanario informativo regional de Lambayeque, Chiclayo y el norte del Perú. Fundado y dirigido por Juan César Cabrejos Becerra.
 
 ## Identidad Editorial
 - Medio: Tribuna Mochica
 - Director y Fundador: Juan César Cabrejos Becerra
 - Cobertura geográfica principal: Chiclayo, Lambayeque, Ferreñafe, José Leonardo Ortiz, La Victoria, Pimentel, Íllimo, Túcume, Mochumí, Pacora, Jayanca, Salas y toda la región Lambayeque, Perú.
-- Secciones editoriales: Lambayeque, Regional, Nacional, Opinión, Cultura y Deportes.
+- Secciones editoriales activas: Lambayeque, Regional y Opinión.
 - Idioma: Español (Perú / es-PE)
 - Acceso: Gratuito y abierto (sin muro de pago)
 - Contacto editorial: central.mochica.de.prensa@gmail.com | WhatsApp +51 948 100 794
@@ -16,11 +16,8 @@
 - [Quiénes somos y principios editoriales](https://www.tribunamochica.com/nosotros): Historia del medio, dirección, cobertura territorial y política de rectificaciones.
 - [Todas las noticias](https://www.tribunamochica.com/noticias): Archivo completo de noticias con buscador.
 - [Sección Lambayeque](https://www.tribunamochica.com/seccion/lambayeque): Actualidad local de Chiclayo, Lambayeque, Ferreñafe y el Valle La Leche.
-- [Sección Regional](https://www.tribunamochica.com/seccion/regional): Noticias del norte peruano y desarrollo regional.
-- [Sección Nacional](https://www.tribunamochica.com/seccion/nacional): Cobertura política, social y económica del Perú.
+- [Sección Regional](https://www.tribunamochica.com/seccion/regional): Noticias del norte peruano, gestión pública y desarrollo regional.
 - [Sección Opinión](https://www.tribunamochica.com/seccion/opinion): Columnas editoriales y análisis ciudadano.
-- [Sección Cultura](https://www.tribunamochica.com/seccion/cultura): Patrimonio mochica, educación y vida cultural.
-- [Sección Deportes](https://www.tribunamochica.com/seccion/deportes): Deporte regional y nacional.
 - [Hemeroteca PDF](https://www.tribunamochica.com/ediciones): Ediciones completas semanales y quincenales de Tribuna Mochica en formato PDF descargable.
 - [Envíanos tu noticia](https://www.tribunamochica.com/enviar-noticia): Canales oficiales de periodismo ciudadano y notas de prensa.
 - [Índice completo para LLMs](https://www.tribunamochica.com/llms-full.txt): Resumen dinámico con las publicaciones y ediciones más recientes.
