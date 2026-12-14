@@ -20,8 +20,8 @@ const iniciales = (nombre: string) =>
 
 // Cinta "Lo último": los 6 titulares más recientes, pasando en bucle.
 const ultimos = noticias.slice(0, 6);
-// Unos 7 segundos por titular: lo bastante lento para leer con calma.
-const duracionCinta = `${Math.max(ultimos.length, 1) * 7}s`;
+// Unos 11 segundos por titular: lo bastante lento para leer con calma.
+const duracionCinta = `${Math.max(ultimos.length, 1) * 11}s`;
 
 // Nota principal: la más reciente.
 const noticiaPrincipal = noticias[0] || null;
@@ -52,11 +52,11 @@ const hayEdicionReciente =
   activePath="/"
 >
   <main id="contenido-principal">
-    <!-- LO ÚLTIMO: cinta que pasa sola en bucle. Se detiene al pasar el mouse, al tocarla o con el botón de pausa. -->
+    <!-- LO ÚLTIMO: cinta que pasa sola en bucle. Se detiene al pasar el mouse o al tocarla. -->
     {ultimos.length > 0 && (
       <div class="border-b border-line">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3 text-sm">
-          <span class="bg-ink text-white text-xs font-extrabold px-2.5 py-1 tracking-wide shrink-0">LO ÚLTIMO</span>
+          <span class="bg-ink text-white text-xs font-extrabold px-3 py-1 rounded-full tracking-wide shrink-0">LO ÚLTIMO</span>
           <div class="cinta flex-1 min-w-0 overflow-hidden" data-cinta>
             <div class="cinta-pista flex w-max" style={`--duracion: ${duracionCinta}`}>
               {[0, 1].map((copia) => (
@@ -77,29 +77,13 @@ const hayEdicionReciente =
               ))}
             </div>
           </div>
-          <button
-            type="button"
-            data-cinta-boton
-            aria-pressed="false"
-            aria-label="Pausar los titulares"
-            title="Pausar"
-            class="shrink-0 w-9 h-9 -my-1 inline-flex items-center justify-center border border-line text-ink hover:border-ink"
-          >
-            <svg data-icono-pausa class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <rect x="5" y="4" width="5" height="16"></rect>
-              <rect x="14" y="4" width="5" height="16"></rect>
-            </svg>
-            <svg data-icono-play class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M7 4v16l13-8z"></path>
-            </svg>
-          </button>
         </div>
       </div>
     )}
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <!-- PRIMERA PLANA -->
-      <section aria-label="Primera plana" class="grid grid-cols-1 lg:grid-cols-12 pt-6 sm:pt-7 pb-8 sm:pb-10 border-b-[3px] border-ink">
+      <section aria-label="Primera plana" class="grid grid-cols-1 lg:grid-cols-12 pt-6 sm:pt-7 pb-8 sm:pb-10">
         <!-- Nota principal -->
         <div class="lg:col-span-8 lg:pr-8 lg:border-r lg:border-line">
           {noticiaPrincipal ? (
@@ -116,7 +100,7 @@ const hayEdicionReciente =
                   fetchpriority="high"
                   decoding="async"
                 />
-                <span class="absolute left-0 bottom-0 bg-burgundy text-white text-xs sm:text-[13px] font-extrabold uppercase px-3 py-1.5">
+                <span class="absolute left-3 bottom-3 rounded-full bg-burgundy text-white text-xs sm:text-[13px] font-extrabold uppercase px-3.5 py-1.5">
                   {noticiaPrincipal.categoria}
                 </span>
               </a>
@@ -142,8 +126,7 @@ const hayEdicionReciente =
           {opiniones.length > 0 && (
             <section aria-label="Opinión">
               <h2 class="flex items-center gap-2.5 font-sans text-sm font-black">
-                <a href="/seccion/opinion" class="bg-ink text-white px-2.5 py-1 hover:no-underline">OPINIÓN</a>
-                <span class="flex-1 h-[3px] bg-ink" aria-hidden="true"></span>
+                <a href="/seccion/opinion" class="bg-ink text-white px-3.5 py-1 rounded-full hover:no-underline">OPINIÓN</a>
               </h2>
               {opiniones.map((item) => (
                 <article class="flex gap-3.5 py-4 border-b border-line">
@@ -174,7 +157,7 @@ const hayEdicionReciente =
                   loading="eager"
                   decoding="async"
                 />
-                <span class="absolute left-0 bottom-0 bg-ink text-white text-xs font-extrabold uppercase px-2.5 py-1">
+                <span class="absolute left-3 bottom-3 rounded-full bg-ink text-white text-xs font-extrabold uppercase px-3 py-1">
                   {lateralConFoto.categoria}
                 </span>
               </a>
@@ -191,8 +174,8 @@ const hayEdicionReciente =
       {masNoticias.length > 0 && (
         <section aria-label="Más noticias" class="pt-7 pb-10">
           <h2 class="flex items-center gap-3 mb-6">
-            <span class="bg-burgundy text-white font-sans text-base font-black px-3.5 py-1.5 tracking-wide">MÁS NOTICIAS</span>
-            <span class="flex-1 h-[3px] bg-burgundy" aria-hidden="true"></span>
+            <span class="bg-burgundy text-white font-sans text-base font-black px-4 py-1.5 rounded-full tracking-wide">MÁS NOTICIAS</span>
+            <span class="flex-1" aria-hidden="true"></span>
             <a href="/noticias" class="font-sans text-[13px] font-bold text-ink hover:text-burgundy hover:underline">Ver todas</a>
           </h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
@@ -214,7 +197,7 @@ const hayEdicionReciente =
               El semanario completo en PDF, para leer en pantalla o descargar gratis.
             </p>
             {hayEdicionReciente && (
-              <a href="/ediciones" class="inline-block mt-4 bg-burgundy text-white text-sm font-bold px-4 py-3 hover:bg-burgundy-dark">
+              <a href="/ediciones" class="inline-block mt-4 bg-burgundy text-white text-sm font-bold px-5 py-3 rounded-full hover:bg-burgundy-dark">
                 Ver todas las ediciones
               </a>
             )}
@@ -242,7 +225,7 @@ const hayEdicionReciente =
               ))}
             </div>
           ) : (
-            <a href="/ediciones" class="shrink-0 self-start sm:self-auto bg-burgundy text-white text-sm font-bold px-4 py-3 hover:bg-burgundy-dark">
+            <a href="/ediciones" class="shrink-0 self-start sm:self-auto bg-burgundy text-white text-sm font-bold px-5 py-3 rounded-full hover:bg-burgundy-dark">
               Ver todas las ediciones
             </a>
           )}
@@ -263,7 +246,7 @@ const hayEdicionReciente =
           href="https://wa.me/51948100794?text=Hola%20Tribuna%20Mochica%2C%20quisiera%20compartir%20una%20noticia."
           target="_blank"
           rel="noopener noreferrer"
-          class="shrink-0 self-start md:self-auto bg-white text-ink text-[15px] font-extrabold px-5 py-3.5 hover:bg-[#F4F1EA]"
+          class="shrink-0 self-start md:self-auto bg-white text-ink text-[15px] font-extrabold px-6 py-3.5 rounded-full hover:bg-[#F4F1EA]"
         >
           Escribir al WhatsApp 948 100 794
         </a>
@@ -276,10 +259,9 @@ const hayEdicionReciente =
   .cinta-pista {
     animation: cinta-desliza var(--duracion, 40s) linear infinite;
   }
-  /* Se detiene al pasar el mouse, al enfocar un titular con el teclado o con el botón */
+  /* Se detiene al pasar el mouse, al tocarla o al enfocar un titular con el teclado */
   .cinta:hover .cinta-pista,
   .cinta:focus-within .cinta-pista,
-  .cinta.pausada .cinta-pista,
   .cinta.tocando .cinta-pista {
     animation-play-state: paused;
   }
@@ -296,21 +278,6 @@ const hayEdicionReciente =
 
 <script>
   const cinta = document.querySelector('[data-cinta]');
-  const boton = document.querySelector('[data-cinta-boton]');
-  const iconoPausa = document.querySelector('[data-icono-pausa]');
-  const iconoPlay = document.querySelector('[data-icono-play]');
-
-  const fijarPausa = (pausada: boolean) => {
-    cinta?.classList.toggle('pausada', pausada);
-    iconoPausa?.classList.toggle('hidden', pausada);
-    iconoPlay?.classList.toggle('hidden', !pausada);
-    boton?.setAttribute('aria-pressed', pausada ? 'true' : 'false');
-    boton?.setAttribute('aria-label', pausada ? 'Reanudar los titulares' : 'Pausar los titulares');
-    boton?.setAttribute('title', pausada ? 'Reanudar' : 'Pausar');
-  };
-
-  boton?.addEventListener('click', () => fijarPausa(!cinta?.classList.contains('pausada')));
-
   // En el celular no hay mouse: mientras el dedo está sobre la cinta, se detiene.
   cinta?.addEventListener('touchstart', () => cinta.classList.add('tocando'), { passive: true });
   cinta?.addEventListener('touchend', () => cinta.classList.remove('tocando'));
