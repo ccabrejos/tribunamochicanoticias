@@ -368,7 +368,7 @@ import { isSupabaseConfigured } from '../lib/supabase';
 
                 <textarea
                   id="noticia-contenido"
-                  rows="10"
+                  rows="18"
                   required
                   placeholder="Escriba o pegue aquí toda la noticia..."
                   class="w-full px-4 py-4 text-lg leading-relaxed border-2 border-line rounded-b-lg focus:border-ink focus:outline-none"
@@ -641,6 +641,74 @@ import { isSupabaseConfigured } from '../lib/supabase';
     }
 
     toastClose?.addEventListener('click', () => toastBanner?.classList.add('hidden'));
+
+    // --- Borrador automático de noticias nuevas ---
+    const BORRADOR_KEY = 'tm-borrador-noticia';
+    const CAMPOS_BORRADOR = ['noticia-titular', 'noticia-bajada', 'noticia-contenido', 'noticia-alt'];
+
+    function esNoticiaNueva(): boolean {
+      return !(document.getElementById('noticia-id') as HTMLInputElement | null)?.value;
+    }
+
+    function guardarBorrador() {
+      if (!esNoticiaNueva()) return;
+      const datos: Record<string, string> = {};
+      CAMPOS_BORRADOR.forEach((cid) => {
+        const el = document.getElementById(cid) as HTMLInputElement | HTMLTextAreaElement | null;
+        if (el) datos[cid] = el.value;
+      });
+      try {
+        localStorage.setItem(BORRADOR_KEY, JSON.stringify(datos));
+      } catch {
+        // Sin espacio o navegador en modo privado: no se guarda el borrador
+      }
+    }
+
+    function restaurarBorrador() {
+      let raw: string | null = null;
+      try {
+        raw = localStorage.getItem(BORRADOR_KEY);
+      } catch {
+        return;
+      }
+      if (!raw) return;
+      try {
+        const datos = JSON.parse(raw);
+        let hayAlgo = false;
+        CAMPOS_BORRADOR.forEach((cid) => {
+          const el = document.getElementById(cid) as HTMLInputElement | HTMLTextAreaElement | null;
+          if (el && datos[cid]) {
+            el.value = datos[cid];
+            hayAlgo = true;
+          }
+        });
+        if (hayAlgo) showToast('Recuperamos el texto que estaba escribiendo la última vez.');
+      } catch {
+        // Borrador dañado: se ignora
+      }
+    }
+
+    function borrarBorrador() {
+      try {
+        localStorage.removeItem(BORRADOR_KEY);
+      } catch {
+        // nada que hacer
+      }
+    }
+
+    CAMPOS_BORRADOR.forEach((cid) => {
+      document.getElementById(cid)?.addEventListener('input', guardarBorrador);
+    });
+
+    // Aviso si intenta cerrar la pestaña con una nota a medio escribir
+    window.addEventListener('beforeunload', (ev) => {
+      const contenido = (document.getElementById('noticia-contenido') as HTMLTextAreaElement | null)?.value || '';
+      const formVisible = !document.getElementById('view-form-noticia')?.classList.contains('hidden');
+      if (formVisible && contenido.trim().length > 0) {
+        ev.preventDefault();
+        ev.returnValue = '';
+      }
+    });
 
     function switchView(target: 'login' | 'dashboard' | 'noticia' | 'edicion') {
       viewLoading?.classList.add('hidden');
@@ -924,6 +992,7 @@ import { isSupabaseConfigured } from '../lib/supabase';
       if (title) title.textContent = 'Publicar una noticia nueva';
       if (submitBtn) submitBtn.textContent = 'Publicar noticia ahora';
       switchView('noticia');
+      restaurarBorrador();
     });
 
     // Abrir formulario nueva edición
@@ -1219,6 +1288,7 @@ import { isSupabaseConfigured } from '../lib/supabase';
           );
         }
 
+        borrarBorrador();
         (document.getElementById('form-noticia') as HTMLFormElement)?.reset();
         resetPreviewMode();
         await loadDashboardData();
