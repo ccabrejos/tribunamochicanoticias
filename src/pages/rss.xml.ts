@@ -3,6 +3,8 @@ import { getNoticias } from '../lib/data';
 
 function escapeXml(str: string): string {
   return String(str || '')
+    // Quita caracteres invisibles que rompen el XML (suelen venir al copiar desde Word o WhatsApp)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -27,14 +29,15 @@ export const GET: APIRoute = async ({ site }) => {
   const itemsXml = noticias
     .map((n) => {
       const link = `${baseUrl}/noticia/${n.slug}`;
-      const imageUrl = n.imagen.startsWith('http') ? n.imagen : `${baseUrl}${n.imagen}`;
+      const imagen = String(n.imagen || '/noticias/ultima-noticia.jpg');
+      const imageUrl = imagen.startsWith('http') ? imagen : `${baseUrl}${imagen}`;
       return `    <item>
       <title>${escapeXml(n.titular)}</title>
       <link>${escapeXml(link)}</link>
       <guid isPermaLink="true">${escapeXml(link)}</guid>
       <description>${escapeXml(n.bajada)}</description>
       <category>${escapeXml(n.categoria)}</category>
-      <author>central.mochica.de.prensa@gmail.com (${escapeXml(n.autor)})</author>
+      <author>central.mochica.de.prensa@gmail.com (${escapeXml(n.autor || 'Tribuna Mochica')})</author>
       <pubDate>${toRfc2822(n.fechaIso)}</pubDate>
       <media:content url="${escapeXml(imageUrl)}" medium="image" />
     </item>`;
@@ -42,6 +45,7 @@ export const GET: APIRoute = async ({ site }) => {
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/rss.xsl"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Tribuna Mochica — Noticias de Lambayeque, Chiclayo y Perú</title>
@@ -56,7 +60,9 @@ ${itemsXml}
 
   return new Response(xml, {
     headers: {
-      'Content-Type': 'application/rss+xml; charset=utf-8',
+      // application/xml hace que el navegador lo muestre como página (con rss.xsl) en vez de descargarlo.
+      // Los lectores de RSS y Google lo leen igual.
+      'Content-Type': 'application/xml; charset=utf-8',
       'Cache-Control': 'public, s-maxage=900, stale-while-revalidate=1800',
     },
   });
