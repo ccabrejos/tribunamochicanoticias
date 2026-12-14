@@ -11,7 +11,7 @@ const isHome = activePath === '/';
 
 const navLink = (activo: boolean) =>
   `inline-flex items-center h-12 px-4 lg:px-5 transition-colors ${
-    activo ? 'bg-burgundy-dark text-white' : 'text-white hover:bg-burgundy-dark'
+    activo ? 'text-burgundy' : 'text-ink hover:text-burgundy'
   }`;
 ---
 <header class="bg-white">
@@ -68,7 +68,7 @@ const navLink = (activo: boolean) =>
   </div>
 
   <!-- MENÚ CELULAR (rojo) -->
-  <div class="md:hidden sticky top-0 z-30 bg-burgundy text-white">
+  <div class="md:hidden sticky top-0 z-30 bg-[#F9F9F9] text-ink border-y border-line">
     <div class="flex items-center justify-between pl-4">
       <nav aria-label="Secciones principales" class="flex items-center overflow-x-auto no-scrollbar text-sm font-bold whitespace-nowrap">
         <a href="/" class="py-3 pr-3">Portada</a>
@@ -82,7 +82,7 @@ const navLink = (activo: boolean) =>
         aria-expanded="false"
         aria-controls="mobile-menu-panel"
         aria-label="Abrir menú"
-        class="w-12 h-12 shrink-0 inline-flex items-center justify-center bg-burgundy-dark text-white"
+        class="w-12 h-12 shrink-0 inline-flex items-center justify-center text-ink"
       >
         <svg id="icon-menu-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -96,7 +96,7 @@ const navLink = (activo: boolean) =>
       </button>
     </div>
 
-    <div id="mobile-menu-panel" class="hidden bg-white text-ink border-b-4 border-burgundy shadow-md">
+    <div id="mobile-menu-panel" class="hidden bg-white text-ink border-t border-line shadow-md">
       <ul class="px-4 divide-y divide-line text-base">
         <li><a href="/" class="block py-3.5 font-semibold">Portada</a></li>
         <li><a href="/noticias" class="block py-3.5 font-semibold">Últimas noticias</a></li>
@@ -112,20 +112,20 @@ const navLink = (activo: boolean) =>
   </div>
 
   <!-- MENÚ ESCRITORIO (rojo) -->
-  <nav aria-label="Secciones del diario" class="hidden md:block sticky top-0 z-30 bg-burgundy">
+  <nav aria-label="Secciones del diario" class="hidden md:block sticky top-0 z-30 bg-[#F9F9F9] border-y border-line">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <ul class="flex items-center text-sm font-bold whitespace-nowrap">
         <li><a href="/" class={navLink(activePath === '/')}>Portada</a></li>
-        <li class="border-l border-white/30"><a href="/noticias" class={navLink(activePath === '/noticias')}>Últimas noticias</a></li>
+        <li class="border-l border-line"><a href="/noticias" class={navLink(activePath === '/noticias')}>Últimas noticias</a></li>
         {CATEGORIAS.map((cat) => {
           const slug = getCategoriaSlug(cat);
           return (
-            <li class="border-l border-white/30">
+            <li class="border-l border-line">
               <a href={`/seccion/${slug}`} class={navLink(activePath === `/seccion/${slug}`)}>{cat}</a>
             </li>
           );
         })}
-        <li class="border-l border-white/30">
+        <li class="border-l border-line">
           <a href="/ediciones" class={navLink(activePath.startsWith('/edicion'))}>Ediciones digitales</a>
         </li>
         <li class="ml-auto">

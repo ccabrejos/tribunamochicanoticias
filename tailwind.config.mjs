@@ -12,15 +12,15 @@ export default {
         surface: '#F4F1EA',
         paper: '#F7F5F0',
         // Se mantiene el nombre "burgundy" para no romper las clases existentes,
-        // pero ahora es el rojo ladrillo mochica de la nueva identidad.
+        // pero ahora es el granate oscuro de la nueva identidad.
         burgundy: {
-          DEFAULT: '#A6321C',
-          dark: '#7F2414',
-          soft: '#F8ECE8',
+          DEFAULT: '#6E1E26',
+          dark: '#4F141A',
+          soft: '#F5E9EA',
         },
         gold: {
-          DEFAULT: '#A6321C',
-          soft: '#F8ECE8',
+          DEFAULT: '#6E1E26',
+          soft: '#F5E9EA',
         },
       },
       fontFamily: {
