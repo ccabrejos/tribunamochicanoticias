@@ -18,8 +18,10 @@ const iniciales = (nombre: string) =>
     .map((p) => p[0]?.toUpperCase() || '')
     .join('');
 
-// Franja "Lo último": los 3 titulares más recientes.
-const ultimos = noticias.slice(0, 3);
+// Cinta "Lo último": los 6 titulares más recientes, pasando en bucle.
+const ultimos = noticias.slice(0, 6);
+// Unos 7 segundos por titular: lo bastante lento para leer con calma.
+const duracionCinta = `${Math.max(ultimos.length, 1) * 7}s`;
 
 // Nota principal: la más reciente.
 const noticiaPrincipal = noticias[0] || null;
@@ -50,17 +52,47 @@ const hayEdicionReciente =
   activePath="/"
 >
   <main id="contenido-principal">
-    <!-- LO ÚLTIMO -->
+    <!-- LO ÚLTIMO: cinta que pasa sola en bucle. Se detiene al pasar el mouse, al tocarla o con el botón de pausa. -->
     {ultimos.length > 0 && (
       <div class="border-b border-line">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3.5 text-sm whitespace-nowrap overflow-x-auto no-scrollbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center gap-3 text-sm">
           <span class="bg-ink text-white text-xs font-extrabold px-2.5 py-1 tracking-wide shrink-0">LO ÚLTIMO</span>
-          {ultimos.map((item, idx) => (
-            <>
-              <a href={`/noticia/${item.slug}`} class="font-semibold hover:underline">{item.titular}</a>
-              {idx < ultimos.length - 1 && <span class="text-burgundy text-xs" aria-hidden="true">■</span>}
-            </>
-          ))}
+          <div class="cinta flex-1 min-w-0 overflow-hidden" data-cinta>
+            <div class="cinta-pista flex w-max" style={`--duracion: ${duracionCinta}`}>
+              {[0, 1].map((copia) => (
+                <ul class="flex items-center shrink-0 whitespace-nowrap" aria-hidden={copia === 1 ? 'true' : undefined}>
+                  {ultimos.map((item) => (
+                    <li class="flex items-center">
+                      <a
+                        href={`/noticia/${item.slug}`}
+                        class="font-semibold hover:underline"
+                        tabindex={copia === 1 ? -1 : undefined}
+                      >
+                        {item.titular}
+                      </a>
+                      <span class="text-burgundy text-xs mx-4" aria-hidden="true">■</span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
+          <button
+            type="button"
+            data-cinta-boton
+            aria-pressed="false"
+            aria-label="Pausar los titulares"
+            title="Pausar"
+            class="shrink-0 w-9 h-9 -my-1 inline-flex items-center justify-center border border-line text-ink hover:border-ink"
+          >
+            <svg data-icono-pausa class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="5" y="4" width="5" height="16"></rect>
+              <rect x="14" y="4" width="5" height="16"></rect>
+            </svg>
+            <svg data-icono-play class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7 4v16l13-8z"></path>
+            </svg>
+          </button>
         </div>
       </div>
     )}
@@ -239,3 +271,47 @@ const hayEdicionReciente =
     </section>
   </main>
 </Layout>
+
+<style>
+  .cinta-pista {
+    animation: cinta-desliza var(--duracion, 40s) linear infinite;
+  }
+  /* Se detiene al pasar el mouse, al enfocar un titular con el teclado o con el botón */
+  .cinta:hover .cinta-pista,
+  .cinta:focus-within .cinta-pista,
+  .cinta.pausada .cinta-pista,
+  .cinta.tocando .cinta-pista {
+    animation-play-state: paused;
+  }
+  @keyframes cinta-desliza {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  /* Quien pidió "menos movimiento" en su equipo ve la cinta quieta y puede deslizarla con el dedo */
+  @media (prefers-reduced-motion: reduce) {
+    .cinta { overflow-x: auto; }
+    .cinta-pista { animation: none; }
+  }
+</style>
+
+<script>
+  const cinta = document.querySelector('[data-cinta]');
+  const boton = document.querySelector('[data-cinta-boton]');
+  const iconoPausa = document.querySelector('[data-icono-pausa]');
+  const iconoPlay = document.querySelector('[data-icono-play]');
+
+  const fijarPausa = (pausada: boolean) => {
+    cinta?.classList.toggle('pausada', pausada);
+    iconoPausa?.classList.toggle('hidden', pausada);
+    iconoPlay?.classList.toggle('hidden', !pausada);
+    boton?.setAttribute('aria-pressed', pausada ? 'true' : 'false');
+    boton?.setAttribute('aria-label', pausada ? 'Reanudar los titulares' : 'Pausar los titulares');
+    boton?.setAttribute('title', pausada ? 'Reanudar' : 'Pausar');
+  };
+
+  boton?.addEventListener('click', () => fijarPausa(!cinta?.classList.contains('pausada')));
+
+  // En el celular no hay mouse: mientras el dedo está sobre la cinta, se detiene.
+  cinta?.addEventListener('touchstart', () => cinta.classList.add('tocando'), { passive: true });
+  cinta?.addEventListener('touchend', () => cinta.classList.remove('tocando'));
+</script>
