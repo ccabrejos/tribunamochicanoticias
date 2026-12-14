@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
   const cutoffMs = Date.now() - 48 * 60 * 60 * 1000;
   const recentNoticias = allNoticias
     .filter((n) => {
-      const pubTime = Date.parse(toPeruIsoDateTime(n.fechaIso, n.updatedAt));
+      const pubTime = Date.parse(toPeruIsoDateTime(n.fechaIso, n.createdAt));
       return !Number.isNaN(pubTime) && pubTime >= cutoffMs;
     })
     .slice(0, 50);
@@ -35,7 +35,7 @@ ${recentNoticias
         <news:name>Tribuna Mochica</news:name>
         <news:language>es</news:language>
       </news:publication>
-      <news:publication_date>${escapeXml(toPeruIsoDateTime(n.fechaIso, n.updatedAt))}</news:publication_date>
+      <news:publication_date>${escapeXml(toPeruIsoDateTime(n.fechaIso, n.createdAt))}</news:publication_date>
       <news:title>${escapeXml(n.titular)}</news:title>
     </news:news>
   </url>`

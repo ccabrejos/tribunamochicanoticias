@@ -11,9 +11,16 @@ const [noticias, ediciones] = await Promise.all([getNoticias(), getEdiciones()])
 const noticiaPrincipal = noticias[0] || null;
 const lateralDestacada = noticias[1] || null;
 const lateralesSecundarias = noticias.slice(2, 4);
-const masNoticias = noticias.slice(4, 10);
+const masNoticias = noticias.slice(4, 13);
 const edicionesAnteriores = ediciones.slice(0, 4);
 const cintilloNoticias = noticias.slice(0, 3);
+
+// Si la última edición PDF tiene más de 45 días, la portada muestra solo un acceso discreto
+// al archivo. Cuando se sube una edición nueva, el bloque grande vuelve a aparecer solo.
+const DIAS_EDICION_RECIENTE = 45;
+const ultimaEdicionMs = ediciones[0]?.fechaIso ? Date.parse(`${ediciones[0].fechaIso}T12:00:00-05:00`) : NaN;
+const hayEdicionReciente =
+  !Number.isNaN(ultimaEdicionMs) && Date.now() - ultimaEdicionMs <= DIAS_EDICION_RECIENTE * 24 * 60 * 60 * 1000;
 ---
 <Layout
   title="Tribuna Mochica | Noticias de Lambayeque, Chiclayo y Perú"
@@ -219,32 +226,51 @@ const cintilloNoticias = noticias.slice(0, 3);
       )}
     </div>
 
-    <!-- HEMEROTECA / EDICIONES EN PDF (Franja editorial oscura de alto contraste) -->
-    <section aria-label="Hemeroteca de ediciones PDF" class="mt-10 bg-ink text-white py-14 border-y-4 border-burgundy">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/20 mb-8">
+    <!-- HEMEROTECA / EDICIONES EN PDF -->
+    {hayEdicionReciente ? (
+      <section aria-label="Hemeroteca de ediciones PDF" class="mt-10 bg-ink text-white py-14 border-y-4 border-burgundy">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-white/20 mb-8">
+            <div>
+              <p class="text-xs uppercase tracking-[0.18em] text-gold font-bold mb-1">Archivo Digital · Kiosco PDF</p>
+              <h2 class="font-serif text-2xl sm:text-3xl font-black text-white">Ediciones en PDF</h2>
+              <p class="mt-1.5 text-sm text-white/70">
+                Lee en pantalla o descarga gratis las ediciones completas del semanario Tribuna Mochica.
+              </p>
+            </div>
+            <a
+              href="/ediciones"
+              class="text-sm font-semibold text-white hover:text-gold transition-colors shrink-0 border border-white/25 px-4 py-2 hover:border-gold self-start sm:self-auto"
+            >
+              Ver archivo completo →
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {edicionesAnteriores.map((edicion, idx) => (
+              <EdicionCard edicion={edicion} isLatest={idx === 0} dark={true} />
+            ))}
+          </div>
+        </div>
+      </section>
+    ) : ediciones.length > 0 ? (
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        <a
+          href="/ediciones"
+          class="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-line bg-paper px-5 py-4 hover:border-ink transition-colors"
+        >
           <div>
-            <p class="text-xs uppercase tracking-[0.18em] text-gold font-bold mb-1">Archivo Digital · Kiosco PDF</p>
-            <h2 class="font-serif text-2xl sm:text-3xl font-black text-white">Ediciones en PDF</h2>
-            <p class="mt-1.5 text-sm text-white/70">
-              Lee en pantalla o descarga gratis las ediciones completas del semanario Tribuna Mochica.
+            <p class="text-xs uppercase tracking-[0.16em] text-burgundy font-bold">Hemeroteca</p>
+            <p class="font-serif text-lg sm:text-xl font-bold text-ink group-hover:text-burgundy transition-colors">
+              Archivo de ediciones impresas en PDF
             </p>
           </div>
-          <a
-            href="/ediciones"
-            class="text-sm font-semibold text-white hover:text-gold transition-colors shrink-0 border border-white/25 px-4 py-2 hover:border-gold self-start sm:self-auto"
-          >
-            Ver archivo completo →
-          </a>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {edicionesAnteriores.map((edicion, idx) => (
-            <EdicionCard edicion={edicion} isLatest={idx === 0} dark={true} />
-          ))}
-        </div>
+          <span class="text-sm font-semibold text-ink group-hover:text-burgundy transition-colors shrink-0">
+            Ver ediciones anteriores →
+          </span>
+        </a>
       </div>
-    </section>
+    ) : null}
 
     <!-- FRANJA DE PARTICIPACIÓN CIUDADANA -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">

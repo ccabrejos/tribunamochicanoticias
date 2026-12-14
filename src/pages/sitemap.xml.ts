@@ -14,7 +14,13 @@ export const GET: APIRoute = async ({ site }) => {
   const baseUrl = (site ? site.toString() : 'https://www.tribunamochica.com').replace(/\/$/, '');
   const [noticias, ediciones] = await Promise.all([getNoticias(), getEdiciones()]);
 
-  const latestNewsDate = noticias[0]?.fechaIso || undefined;
+  // Fecha de la noticia más reciente (la lista viene ordenada con la destacada primero)
+  const latestNewsDate =
+    noticias
+      .map((n) => n.fechaIso)
+      .filter(Boolean)
+      .sort()
+      .pop() || undefined;
   const latestEdicionDate = ediciones[0]?.fechaIso || undefined;
 
   const staticPages = [
