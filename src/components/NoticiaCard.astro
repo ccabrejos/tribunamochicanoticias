@@ -3,35 +3,35 @@ import type { Noticia } from '../lib/data';
 
 interface Props {
   noticia: Noticia;
+  conFoto?: boolean;
 }
 
-const { noticia } = Astro.props;
+const { noticia, conFoto = true } = Astro.props;
 ---
-<article class="group flex flex-col border-b border-line pb-6 sm:border-b-0 sm:pb-0">
-  <a href={`/noticia/${noticia.slug}`} class="block overflow-hidden bg-surface aspect-[16/10] mb-3.5 border border-line/70">
-    <img
-      src={noticia.imagen}
-      onerror="this.onerror=null; this.src='/noticias/ultima-noticia.jpg';"
-      alt={noticia.altImagen || noticia.titular}
-      width="800"
-      height="500"
-      class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-      loading="lazy"
-      decoding="async"
-    />
-  </a>
-  <div class="flex items-center gap-2 text-xs uppercase tracking-[0.12em] mb-1.5">
+<article class="border-t border-ink pt-4">
+  {conFoto && (
+    <a href={`/noticia/${noticia.slug}`} class="block bg-surface aspect-[3/2] mb-3 overflow-hidden">
+      <img
+        src={noticia.imagen}
+        onerror="this.onerror=null; this.src='/noticias/ultima-noticia.jpg';"
+        alt={noticia.altImagen || noticia.titular}
+        width="800"
+        height="533"
+        class="w-full h-full object-cover"
+        loading="lazy"
+        decoding="async"
+      />
+    </a>
+  )}
+  <p class="text-xs text-subtle mb-1.5">
     <span class="font-bold text-burgundy">{noticia.categoria}</span>
-    <span class="text-line">·</span>
-    <time datetime={noticia.fechaIso} class="text-subtle">{noticia.fecha}</time>
-  </div>
-  <h3 class="font-serif text-xl font-bold text-ink leading-snug group-hover:text-burgundy transition-colors">
-    <a href={`/noticia/${noticia.slug}`}>{noticia.titular}</a>
+    <span aria-hidden="true"> · </span>
+    <time datetime={noticia.fechaIso}>{noticia.fecha}</time>
+  </p>
+  <h3 class="font-serif text-[22px] font-semibold text-ink leading-[1.2]">
+    <a href={`/noticia/${noticia.slug}`} class="titular-link">{noticia.titular}</a>
   </h3>
-  <p class="mt-2 text-sm text-muted leading-relaxed line-clamp-3">
-    {noticia.bajada}
-  </p>
-  <p class="mt-3 text-xs text-subtle">
-    Por <span class="text-ink font-medium">{noticia.autor}</span>
-  </p>
+  {noticia.bajada && (
+    <p class="mt-2 font-serif text-base text-muted leading-relaxed line-clamp-3">{noticia.bajada}</p>
+  )}
 </article>
