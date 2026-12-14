@@ -5,10 +5,12 @@ export default {
     extend: {
       colors: {
         ink: '#111111',
+        'ink-soft': '#1A1A1A',
         muted: '#525252',
         subtle: '#595959',
         line: '#E5E5E5',
         surface: '#FAFAFA',
+        paper: '#F7F5F0',
         burgundy: {
           DEFAULT: '#7A0C16',
           dark: '#5C0910',

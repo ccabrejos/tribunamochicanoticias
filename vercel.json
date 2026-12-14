@@ -11,6 +11,26 @@
       ],
       "destination": "https://www.tribunamochica.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/seccion/nacional",
+      "destination": "/noticias",
+      "permanent": true
+    },
+    {
+      "source": "/seccion/cultura",
+      "destination": "/noticias",
+      "permanent": true
+    },
+    {
+      "source": "/seccion/deportes",
+      "destination": "/noticias",
+      "permanent": true
+    },
+    {
+      "source": "/seccion/valle-la-leche",
+      "destination": "/seccion/lambayeque",
+      "permanent": true
     }
   ],
   "headers": [
