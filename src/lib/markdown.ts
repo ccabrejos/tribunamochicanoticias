@@ -61,6 +61,23 @@ export function renderEditorialHtml(rawContent: string): string {
       continue;
     }
 
+    // Subtítulo automático: línea corta escrita toda en MAYÚSCULAS (ej. "BUSES VARADOS")
+    const soloLetras = line.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '');
+    if (
+      line.length <= 70 &&
+      soloLetras.length >= 4 &&
+      soloLetras === soloLetras.toUpperCase() &&
+      !/[.:\-–]$/.test(line)
+    ) {
+      const bonito = line.charAt(0) + line.slice(1).toLowerCase();
+      blocks.push(
+        `<h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-8 mb-3 leading-snug">${formatInline(
+          escapeHtml(bonito)
+        )}</h2>`
+      );
+      continue;
+    }
+
     // Cita (> texto)
     const quoteMatch = line.match(/^>\s*(.+)$/);
     if (quoteMatch) {

@@ -98,6 +98,11 @@ export interface Edicion {
   destacada: boolean;
 }
 
+// Quita un "Por " inicial que se haya escrito en el campo Autor (evita "Por Por ...")
+function limpiarAutor(autor: string | null | undefined): string {
+  return String(autor || '').replace(/^\s*por\s+/i, '').trim();
+}
+
 function mapFallbackNoticias(): Noticia[] {
   return fallbackNoticias.map((n: any, idx: number) => ({
     id: n.id,
@@ -106,7 +111,7 @@ function mapFallbackNoticias(): Noticia[] {
     bajada: n.bajada,
     contenido: n.contenido,
     categoria: n.categoria || 'Lambayeque',
-    autor: n.autor || 'Redacción Tribuna Mochica',
+    autor: limpiarAutor(n.autor) || 'Redacción Tribuna Mochica',
     fecha: n.fecha,
     fechaIso: n.fechaIso || '2026-09-04',
     createdAt: n.fechaIso || '2026-09-04',
@@ -157,7 +162,7 @@ export async function getNoticias(categoria?: string): Promise<Noticia[]> {
           bajada: row.bajada,
           contenido: row.contenido,
           categoria: row.categoria || 'Lambayeque',
-          autor: row.autor || 'Juan César Cabrejos Becerra',
+          autor: limpiarAutor(row.autor) || 'Juan César Cabrejos Becerra',
           fecha: row.fecha_texto,
           fechaIso: row.fecha_iso,
           createdAt: row.created_at || row.fecha_iso,
@@ -199,7 +204,7 @@ export async function getNoticiaBySlug(slug: string): Promise<Noticia | null> {
           bajada: data.bajada,
           contenido: data.contenido,
           categoria: data.categoria || 'Lambayeque',
-          autor: data.autor || 'Juan César Cabrejos Becerra',
+          autor: limpiarAutor(data.autor) || 'Juan César Cabrejos Becerra',
           fecha: data.fecha_texto,
           fechaIso: data.fecha_iso,
           createdAt: data.created_at || data.fecha_iso,
