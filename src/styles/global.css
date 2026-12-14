@@ -14,14 +14,21 @@
   }
 
   h1, h2, h3, .font-editorial {
-    font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+    font-family: Newsreader, Georgia, "Times New Roman", serif;
   }
 }
 
+/* Enlaces de titulares: subrayado fino al pasar el mouse, como en la prensa digital */
+.titular-link:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
 .double-rule {
-  border-top: 2px solid #111111;
-  border-bottom: 1px solid #111111;
-  height: 5px;
+  border-top: 3px solid #161412;
+  border-bottom: 1px solid #161412;
+  height: 6px;
 }
 
 .double-rule-light {
@@ -30,16 +37,16 @@
   height: 5px;
 }
 
-/* Letra capitular clásica de periódico en el primer párrafo de cada noticia */
+/* Letra capitular en el primer párrafo de cada noticia */
 .editorial-dropcap > p:first-of-type::first-letter {
-  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-family: Newsreader, Georgia, "Times New Roman", serif;
   float: left;
-  font-size: 3.4rem;
+  font-size: 3.6rem;
   line-height: 0.85;
-  font-weight: 900;
-  color: #7A0C16;
-  padding-right: 0.55rem;
-  padding-top: 0.2rem;
+  font-weight: 700;
+  color: #161412;
+  padding-right: 0.5rem;
+  padding-top: 0.25rem;
 }
 
 .no-scrollbar::-webkit-scrollbar {
