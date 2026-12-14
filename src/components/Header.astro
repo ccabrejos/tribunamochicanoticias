@@ -8,262 +8,127 @@ interface Props {
 const { activePath = '/' } = Astro.props;
 const fechaHoy = formatFechaHoyEs();
 const isHome = activePath === '/';
+
+const navLink = (activo: boolean) =>
+  `inline-flex items-center h-11 px-4 lg:px-5 transition-colors ${
+    activo ? 'text-burgundy' : 'text-ink hover:text-burgundy'
+  }`;
 ---
 <header class="bg-white">
-  <!-- Franja superior editorial -->
-  <div class="border-b border-line bg-paper">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between text-xs text-subtle">
-      <div class="flex items-center gap-2.5 truncate">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Franja superior -->
+    <div class="flex items-center justify-between gap-3 py-2.5 border-b border-line text-xs sm:text-[13px] text-subtle">
+      <p class="truncate">
         <span class="font-semibold text-ink">{fechaHoy}</span>
-        <span class="hidden sm:inline text-line">|</span>
-        <span class="hidden sm:inline">Chiclayo · Lambayeque, Perú</span>
-      </div>
-      <div class="flex items-center gap-4 shrink-0">
-        <a
-          href="/nosotros"
-          class="hidden sm:inline hover:text-burgundy transition-colors font-medium"
-        >
-          Nosotros
-        </a>
-        <a
-          href="/enviar-noticia"
-          class="text-burgundy hover:text-burgundy-dark font-semibold transition-colors"
-        >
+        <span class="hidden sm:inline"> · Chiclayo, Lambayeque</span>
+      </p>
+      <div class="flex items-center gap-4 sm:gap-5 shrink-0">
+        <a href="/ediciones" class="hidden md:inline hover:text-ink transition-colors">Ediciones impresas</a>
+        <a href="/nosotros" class="hidden sm:inline hover:text-ink transition-colors">Nosotros</a>
+        <a href="/enviar-noticia" class="font-semibold text-burgundy hover:text-burgundy-dark transition-colors">
           Envíanos tu noticia
         </a>
       </div>
     </div>
-  </div>
 
-  <!-- Cabecera editorial (Masthead) -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7">
-    <div class="flex flex-col items-center text-center">
-      <a href="/" class="group inline-flex flex-col sm:flex-row items-center gap-2.5 sm:gap-4">
-        <img
-          src="/logo.jpg"
-          onerror="this.onerror=null; this.src='/logo-mochica.svg';"
-          alt="Tribuna Mochica"
-          class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border border-line shadow-sm"
-          width="56"
-          height="56"
-        />
-        <div class="text-center sm:text-left">
-          <p class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-burgundy font-bold mb-0.5">
-            La Voz del Valle La Leche
+    <!-- Cabecera -->
+    <div class="text-center pt-5 pb-3 sm:pt-7 sm:pb-4">
+      <a href="/" class="inline-block text-ink hover:text-ink" aria-label="Tribuna Mochica, ir a la portada">
+        {isHome ? (
+          <h1 class="font-gotica font-normal text-[44px] sm:text-7xl lg:text-[92px] leading-none">
+            Tribuna Mochica
+          </h1>
+        ) : (
+          <p class="font-gotica text-[44px] sm:text-7xl lg:text-[92px] leading-none">
+            Tribuna Mochica
           </p>
-          {isHome ? (
-            <h1 class="font-serif text-3xl sm:text-5xl font-black tracking-tight text-ink leading-none group-hover:text-burgundy transition-colors">
-              TRIBUNA MOCHICA
-            </h1>
-          ) : (
-            <p class="font-serif text-3xl sm:text-5xl font-black tracking-tight text-ink leading-none group-hover:text-burgundy transition-colors">
-              TRIBUNA MOCHICA
-            </p>
-          )}
-        </div>
+        )}
       </a>
-      <div class="mt-2.5 sm:mt-3 flex items-center gap-2.5 text-xs sm:text-sm text-subtle tracking-wide">
-        <span class="hidden sm:inline-block w-6 h-px bg-burgundy/40"></span>
-        <p>Director: <span class="text-ink font-medium">Juan César Cabrejos Becerra</span></p>
-        <span class="hidden sm:inline-block w-6 h-px bg-burgundy/40"></span>
-      </div>
+      <p class="mt-2.5 sm:mt-3 text-xs sm:text-[13px] text-subtle">
+        La voz del Valle La Leche<span class="hidden sm:inline"> · Director: Juan César Cabrejos Becerra</span>
+      </p>
     </div>
   </div>
 
-  <!-- Doble línea clásica de periódico -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="double-rule"></div>
-  </div>
-
-  <!-- NAVEGACIÓN MÓVIL (sticky con menú desplegable limpio) -->
-  <div class="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-line">
-    <div class="px-4 h-12 flex items-center justify-between gap-3">
-      <button
-        id="mobile-menu-btn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mobile-menu-panel"
-        class="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-line text-sm font-bold text-ink hover:border-ink transition-colors"
-      >
-        <svg id="icon-menu-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-        <svg id="icon-menu-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-        <span>Secciones</span>
-      </button>
-
-      <div class="flex items-center gap-2">
-        <a
-          href="/noticias"
-          class={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
-            activePath === '/noticias'
-              ? 'bg-ink text-white'
-              : 'text-ink bg-paper border border-line'
-          }`}
-        >
-          Noticias
-        </a>
-        <a
-          href="/ediciones"
-          class={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors ${
-            activePath.startsWith('/edicion')
-              ? 'bg-burgundy text-white'
-              : 'bg-burgundy-soft text-burgundy'
-          }`}
-        >
-          Ediciones PDF
-        </a>
-      </div>
-    </div>
-
-    <!-- Panel desplegable para celular -->
-    <div id="mobile-menu-panel" class="hidden border-t border-line bg-white shadow-lg px-4 py-5 space-y-5">
-      <div class="grid grid-cols-2 gap-2.5">
-        <a
-          href="/"
-          class={`px-3.5 py-2.5 rounded-lg text-sm font-semibold border text-center ${
-            activePath === '/' ? 'bg-ink text-white border-ink' : 'border-line text-ink hover:border-ink'
-          }`}
-        >
-          Portada
-        </a>
-        <a
-          href="/noticias"
-          class={`px-3.5 py-2.5 rounded-lg text-sm font-semibold border text-center ${
-            activePath === '/noticias' ? 'bg-ink text-white border-ink' : 'border-line text-ink hover:border-ink'
-          }`}
-        >
-          Últimas noticias
-        </a>
-      </div>
-
-      <div>
-        <p class="text-xs uppercase tracking-[0.16em] text-subtle font-bold mb-2.5">
-          Secciones del diario
-        </p>
-        <div class="grid grid-cols-3 gap-2">
+  <!-- NAVEGACIÓN CELULAR -->
+  <div class="md:hidden sticky top-0 z-30 bg-white">
+    <div class="px-4">
+      <div class="flex items-center justify-between border-t-[3px] border-b border-ink">
+        <nav aria-label="Secciones principales" class="flex items-center overflow-x-auto no-scrollbar text-sm font-semibold whitespace-nowrap">
+          <a href="/" class={`py-3 pr-3 ${activePath === '/' ? 'text-burgundy' : 'text-ink'}`}>Portada</a>
           {CATEGORIAS.map((cat) => {
             const slug = getCategoriaSlug(cat);
-            const isCatActive = activePath === `/seccion/${slug}`;
             return (
-              <a
-                href={`/seccion/${slug}`}
-                class={`px-3 py-2.5 rounded-lg text-sm font-medium border text-center transition-colors ${
-                  isCatActive
-                    ? 'bg-burgundy text-white border-burgundy font-semibold'
-                    : 'border-line text-ink hover:border-ink bg-paper/70'
-                }`}
-              >
+              <a href={`/seccion/${slug}`} class={`py-3 px-2.5 ${activePath === `/seccion/${slug}` ? 'text-burgundy' : 'text-ink'}`}>
                 {cat}
               </a>
             );
           })}
-        </div>
-      </div>
-
-      <div class="pt-3 border-t border-line space-y-2.5">
-        <a
-          href="/ediciones"
-          class="block w-full py-3 px-4 rounded-lg bg-burgundy text-white text-sm font-bold text-center"
+        </nav>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu-panel"
+          aria-label="Abrir menú"
+          class="w-11 h-11 -mr-2 shrink-0 inline-flex items-center justify-center text-ink"
         >
-          Ver todas las Ediciones en PDF
-        </a>
-        <div class="grid grid-cols-2 gap-2 text-xs">
-          <a
-            href="/enviar-noticia"
-            class="py-2.5 px-3 rounded-lg border border-line text-ink font-semibold text-center"
-          >
-            Envíanos tu noticia
-          </a>
-          <a
-            href="/nosotros"
-            class="py-2.5 px-3 rounded-lg border border-line text-ink font-semibold text-center"
-          >
-            Quiénes somos
-          </a>
-        </div>
+          <svg id="icon-menu-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg id="icon-menu-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
+    </div>
+
+    <!-- Menú desplegable del celular -->
+    <div id="mobile-menu-panel" class="hidden bg-white border-b border-ink shadow-sm">
+      <ul class="px-4 divide-y divide-line text-base">
+        <li><a href="/" class="block py-3.5 font-semibold">Portada</a></li>
+        <li><a href="/noticias" class="block py-3.5 font-semibold">Últimas noticias</a></li>
+        {CATEGORIAS.map((cat) => (
+          <li><a href={`/seccion/${getCategoriaSlug(cat)}`} class="block py-3.5 font-semibold">{cat}</a></li>
+        ))}
+        <li><a href="/ediciones" class="block py-3.5 font-semibold">Ediciones impresas</a></li>
+        <li><a href="/noticias#buscar-noticias" class="block py-3.5 font-semibold">Buscar noticias</a></li>
+        <li><a href="/enviar-noticia" class="block py-3.5 font-semibold text-burgundy">Envíanos tu noticia</a></li>
+        <li><a href="/nosotros" class="block py-3.5 text-subtle">Quiénes somos</a></li>
+      </ul>
     </div>
   </div>
 
-  <!-- NAVEGACIÓN ESCRITORIO EDITORIAL -->
-  <nav aria-label="Secciones del diario" class="hidden md:block sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-line">
+  <!-- NAVEGACIÓN ESCRITORIO -->
+  <nav aria-label="Secciones del diario" class="hidden md:block sticky top-0 z-30 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between gap-4 h-12">
-        <ul class="flex items-center gap-6 lg:gap-8 text-xs uppercase tracking-[0.14em] whitespace-nowrap">
-          <li>
-            <a
-              href="/"
-              class={`inline-flex items-center h-12 border-b-2 transition-colors ${
-                activePath === '/'
-                  ? 'border-burgundy text-ink font-bold'
-                  : 'border-transparent text-muted hover:text-ink font-semibold'
-              }`}
-            >
-              Portada
-            </a>
-          </li>
-          <li>
-            <a
-              href="/noticias"
-              class={`inline-flex items-center h-12 border-b-2 transition-colors ${
-                activePath === '/noticias'
-                  ? 'border-burgundy text-ink font-bold'
-                  : 'border-transparent text-muted hover:text-ink font-semibold'
-              }`}
-            >
-              Últimas noticias
-            </a>
-          </li>
-          {CATEGORIAS.map((cat) => {
-            const slug = getCategoriaSlug(cat);
-            const isCatActive = activePath === `/seccion/${slug}`;
-            return (
-              <li>
-                <a
-                  href={`/seccion/${slug}`}
-                  class={`inline-flex items-center h-12 border-b-2 transition-colors ${
-                    isCatActive
-                      ? 'border-burgundy text-burgundy font-bold'
-                      : 'border-transparent text-muted hover:text-ink font-semibold'
-                  }`}
-                >
-                  {cat}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-
-        <div class="flex items-center gap-3 shrink-0">
-          <a
-            href="/ediciones"
-            class={`px-3.5 py-1.5 text-xs uppercase tracking-[0.12em] font-bold transition-colors ${
-              activePath.startsWith('/edicion')
-                ? 'bg-burgundy text-white'
-                : 'bg-burgundy-soft text-burgundy hover:bg-burgundy hover:text-white'
-            }`}
-          >
-            Ediciones PDF
-          </a>
-          <a
-            href="/noticias#buscar-noticias"
-            aria-label="Buscar noticias"
-            title="Buscar noticias"
-            class="p-2 text-muted hover:text-ink transition-colors border-l border-line pl-3"
-          >
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <ul class="flex items-center justify-center border-t-[3px] border-b border-ink text-sm font-semibold whitespace-nowrap">
+        <li><a href="/" class={navLink(activePath === '/')}>Portada</a></li>
+        <li class="border-l border-line"><a href="/noticias" class={navLink(activePath === '/noticias')}>Últimas noticias</a></li>
+        {CATEGORIAS.map((cat) => {
+          const slug = getCategoriaSlug(cat);
+          return (
+            <li class="border-l border-line">
+              <a href={`/seccion/${slug}`} class={navLink(activePath === `/seccion/${slug}`)}>{cat}</a>
+            </li>
+          );
+        })}
+        <li class="border-l border-line">
+          <a href="/ediciones" class={navLink(activePath.startsWith('/edicion'))}>Ediciones impresas</a>
+        </li>
+        <li class="border-l border-line">
+          <a href="/noticias#buscar-noticias" class={navLink(false)}>
+            <svg class="w-4 h-4 mr-1.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <path d="m21 21-4.3-4.3"></path>
             </svg>
+            Buscar
           </a>
-        </div>
-      </div>
+        </li>
+      </ul>
     </div>
   </nav>
 </header>
@@ -280,5 +145,6 @@ const isHome = activePath === '/';
     iconOpen?.classList.toggle('hidden', isHidden);
     iconClose?.classList.toggle('hidden', !isHidden);
     btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    btn.setAttribute('aria-label', isHidden ? 'Cerrar menú' : 'Abrir menú');
   });
 </script>
