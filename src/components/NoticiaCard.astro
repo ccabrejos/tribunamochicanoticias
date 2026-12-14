@@ -7,28 +7,28 @@ interface Props {
 
 const { noticia } = Astro.props;
 ---
-<article>
-  <a href={`/noticia/${noticia.slug}`} class="block bg-surface aspect-[3/2] mb-3 overflow-hidden">
+<article class="group">
+  <a href={`/noticia/${noticia.slug}`} class="block bg-surface aspect-[3/2] mb-3.5 overflow-hidden rounded-sm">
     <img
       src={noticia.imagen}
       onerror="this.onerror=null; this.src='/noticias/ultima-noticia.jpg';"
       alt={noticia.altImagen || noticia.titular}
       width="800"
       height="533"
-      class="w-full h-full object-cover"
+      class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
       loading="lazy"
       decoding="async"
     />
   </a>
-  <p class="text-xs text-subtle mb-1">
+  <p class="text-[11px] uppercase tracking-[0.12em] text-subtle mb-1.5 flex items-center gap-1.5">
     <span class="font-bold text-burgundy">{noticia.categoria}</span>
-    <span aria-hidden="true"> · </span>
-    <time datetime={noticia.fechaIso}>{noticia.fecha}</time>
+    <span aria-hidden="true">·</span>
+    <time datetime={noticia.fechaIso} class="normal-case tracking-normal">{noticia.fecha}</time>
   </p>
-  <h3 class="font-serif text-[22px] font-bold text-ink leading-[1.2]">
+  <h3 class="font-serif text-[21px] sm:text-[22px] font-bold text-ink leading-[1.22]">
     <a href={`/noticia/${noticia.slug}`} class="titular-link">{noticia.titular}</a>
   </h3>
   {noticia.bajada && (
-    <p class="mt-2 font-serif text-base text-muted leading-relaxed line-clamp-3">{noticia.bajada}</p>
+    <p class="mt-2 font-serif text-[15.5px] text-muted leading-relaxed line-clamp-3">{noticia.bajada}</p>
   )}
 </article>

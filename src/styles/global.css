@@ -10,7 +10,7 @@
   }
 
   body {
-    @apply bg-white text-ink font-sans;
+    @apply bg-paper text-ink font-sans;
   }
 
   h1, h2, h3, .font-editorial {
@@ -18,22 +18,26 @@
   }
 }
 
-/* Enlaces de titulares: subrayado fino al pasar el mouse, como en la prensa digital */
+/* Enlaces de titulares: transición limpia de color y subrayado sutil */
+.titular-link {
+  transition: color 180ms ease;
+}
 .titular-link:hover {
+  color: #8C1D2C;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
 .double-rule {
-  border-top: 3px solid #161412;
-  border-bottom: 1px solid #161412;
-  height: 6px;
+  border-top: 2px solid #1A1918;
+  border-bottom: 1px solid #E6E2DA;
+  height: 5px;
 }
 
 .double-rule-light {
-  border-top: 2px solid rgba(255, 255, 255, 0.28);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 2px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   height: 5px;
 }
 
@@ -44,7 +48,7 @@
   font-size: 3.6rem;
   line-height: 0.85;
   font-weight: 700;
-  color: #161412;
+  color: #8C1D2C;
   padding-right: 0.5rem;
   padding-top: 0.25rem;
 }
